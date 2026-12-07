@@ -59,6 +59,10 @@ else
         {
             <Day06Airfield />
         }
+        else if (SelectedDay.Number == 7)
+        {
+            <Day07Volcano />
+        }
         else if (!SelectedDay.IsAvailable)
         {
             <section class="empty-solution">
@@ -127,6 +131,7 @@ else
             4 => "REPARADOR INTERACTIVO",
             5 => "SIMULADOR INTERACTIVO",
             6 => "ANALIZADOR INTERACTIVO",
+            7 => "LOCALIZADOR INTERACTIVO",
             _ => day.IsAvailable ? "SOLUCIÓN DISPONIBLE" : "EN PREPARACIÓN"
         };
 }

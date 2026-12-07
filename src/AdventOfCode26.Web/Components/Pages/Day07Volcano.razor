@@ -1,0 +1,209 @@
+@using AdventOfCode26.Core.Days.Day07
+@inject Day07Solver Solver
+
+<section class="day07-volcano">
+    <div class="volcano-input-card">
+        <div class="volcano-input-heading">
+            <div>
+                <span class="section-kicker">VOLCÁN · BÚSQUEDA DE EMERGENCIA</span>
+                <h2>Encuentra la pala de respaldo</h2>
+            </div>
+            <span class="volcano-manual-tag">MAPA DE COORDENADAS</span>
+        </div>
+        <p class="volcano-input-instructions">
+            Pega las instrucciones de ubicación. Se pueden encadenar desplazamientos y puntos medios; las ubicaciones ajenas a SHOVEL no impedirán el cálculo.
+        </p>
+        <textarea class="volcano-instructions-input"
+                  @bind="PuzzleInput"
+                  @bind:event="oninput"
+                  rows="9"
+                  spellcheck="false"
+                  placeholder="A is at 10606,13707&#10;B is +17,-161 from A&#10;C is -91,+60 from D&#10;E is at 10379,13888&#10;SHOVEL is between F and C&#10;F is at 9960,13817&#10;D is between E and B"
+                  aria-label="Instrucciones de coordenadas del volcán"></textarea>
+        <div class="volcano-input-footer">
+            <span class="volcano-status">
+                <span class="volcano-status-light" aria-hidden="true"></span>
+                ESCANEO DE COORDENADAS · OBJETIVO SHOVEL
+            </span>
+            <button class="organize-button"
+                    type="button"
+                    disabled="@string.IsNullOrWhiteSpace(puzzleInput)"
+                    @onclick="Locate">
+                Localizar <span aria-hidden="true">→</span>
+            </button>
+        </div>
+        @if (validationMessage is not null)
+        {
+            <p class="organizer-error" role="alert">@validationMessage</p>
+        }
+    </div>
+
+    @if (locationResult is { } result)
+    {
+        <div class="volcano-results">
+            <aside class="volcano-target-panel" aria-live="polite">
+                <div class="volcano-panel-topline">
+                    <span>VOLCANIC SURVEY</span>
+                    <span>LOCKED / SHOVEL</span>
+                </div>
+                <span class="volcano-target-label">COORDENADAS DEL OBJETIVO</span>
+                <div class="volcano-coordinate-display">
+                    <div>
+                        <span>EJE X</span>
+                        <strong>@result.Coordinates.X</strong>
+                    </div>
+                    <span class="volcano-coordinate-separator">,</span>
+                    <div>
+                        <span>EJE Y</span>
+                        <strong>@result.Coordinates.Y</strong>
+                    </div>
+                </div>
+                <span class="volcano-target-status">
+                    <span class="volcano-status-light" aria-hidden="true"></span>
+                    PALA LOCALIZADA
+                </span>
+                <div class="volcano-stat-grid">
+                    <div>
+                        <strong>@result.ResolvedLocationCount</strong>
+                        <span>UBICACIONES RESUELTAS</span>
+                    </div>
+                    <div>
+                        <strong>@result.InstructionCount</strong>
+                        <span>INSTRUCCIONES LEÍDAS</span>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="volcano-scan-panel">
+                <header class="volcano-scan-heading">
+                    <div>
+                        <span class="section-kicker">SONDEO DE CENIZA</span>
+                        <h3>MAPA TÉRMICO DEL VOLCÁN</h3>
+                    </div>
+                    <span class="volcano-scan-legend">OBJETIVO FIJADO</span>
+                </header>
+
+                <div class="volcano-landscape" role="img" aria-label="Visualización térmica del objetivo SHOVEL">
+                    <div class="volcano-contours" aria-hidden="true">
+                        <span class="volcano-target-marker">
+                            <span class="volcano-target-crosshair">+</span>
+                            <strong>SHOVEL</strong>
+                        </span>
+                    </div>
+                    <span class="volcano-landscape-coordinate">
+                        @result.Coordinates.X , @result.Coordinates.Y
+                    </span>
+                </div>
+
+                <footer class="volcano-scan-footer">
+                    <span>FLUJO DE LAVA · NIVEL DE ACTIVIDAD ALTO</span>
+                    <span>FIJACIÓN COMPLETADA</span>
+                </footer>
+            </section>
+        </div>
+
+        <section class="volcano-part-two" aria-labelledby="volcano-part-two-title">
+            <header class="volcano-part-two-heading">
+                <div>
+                    <span class="section-kicker">PARTE 2 · DESBLOQUEADA</span>
+                    <h2 id="volcano-part-two-title">Localiza el barril de incertidumbre</h2>
+                    <p>Busca la ubicación X usando las mismas instrucciones del mapa.</p>
+                </div>
+                <button class="volcano-part-two-button"
+                        type="button"
+                        disabled="@(xResult is not null)"
+                        @onclick="LocateBuriedBarrel">
+                    @(xResult is null ? "Buscar X →" : "X localizada ✓")
+                </button>
+            </header>
+
+            @if (xValidationMessage is not null)
+            {
+                <p class="organizer-error" role="alert">@xValidationMessage</p>
+            }
+
+            @if (xResult is { } buriedBarrel)
+            {
+                <div class="volcano-part-two-result" aria-live="polite">
+                    <span class="volcano-target-label">COORDENADAS DEL BARRIL · X</span>
+                    <div class="volcano-coordinate-display">
+                        <div>
+                            <span>EJE X</span>
+                            <strong>@buriedBarrel.Coordinates.X</strong>
+                        </div>
+                        <span class="volcano-coordinate-separator">,</span>
+                        <div>
+                            <span>EJE Y</span>
+                            <strong>@buriedBarrel.Coordinates.Y</strong>
+                        </div>
+                    </div>
+                </div>
+            }
+        </section>
+    }
+</section>
+
+@code {
+    private string puzzleInput = string.Empty;
+    private Day07LocationResult? locationResult;
+    private Day07LocationResult? xResult;
+    private string? validationMessage;
+    private string? xValidationMessage;
+
+    private string PuzzleInput
+    {
+        get => puzzleInput;
+        set
+        {
+            puzzleInput = value;
+            locationResult = null;
+            xResult = null;
+            validationMessage = null;
+            xValidationMessage = null;
+        }
+    }
+
+    private void Locate()
+    {
+        try
+        {
+            locationResult = Solver.LocateShovel(puzzleInput);
+            xResult = null;
+            validationMessage = null;
+            xValidationMessage = null;
+        }
+        catch (FormatException exception)
+        {
+            locationResult = null;
+            xResult = null;
+            validationMessage = exception.Message;
+            xValidationMessage = null;
+        }
+        catch (ArgumentException exception)
+        {
+            locationResult = null;
+            xResult = null;
+            validationMessage = exception.Message;
+            xValidationMessage = null;
+        }
+    }
+
+    private void LocateBuriedBarrel()
+    {
+        try
+        {
+            xResult = Solver.LocateX(puzzleInput);
+            xValidationMessage = null;
+        }
+        catch (FormatException exception)
+        {
+            xResult = null;
+            xValidationMessage = exception.Message;
+        }
+        catch (ArgumentException exception)
+        {
+            xResult = null;
+            xValidationMessage = exception.Message;
+        }
+    }
+}

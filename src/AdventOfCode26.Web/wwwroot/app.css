@@ -2803,6 +2803,441 @@ input:focus-visible {
     letter-spacing: 0.6px;
 }
 
+.day07-volcano {
+    display: grid;
+    gap: 16px;
+}
+
+.volcano-input-card,
+.volcano-scan-panel,
+.volcano-target-panel {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid rgba(202, 111, 66, 0.22);
+    border-radius: 10px;
+    background: linear-gradient(145deg, rgba(33, 25, 27, 0.94), rgba(17, 18, 22, 0.94));
+}
+
+.volcano-input-heading,
+.volcano-scan-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.volcano-input-heading h2 {
+    margin: 8px 0 0;
+    color: #eee1dc;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.4px;
+}
+
+.volcano-manual-tag {
+    flex: 0 0 auto;
+    padding: 6px 9px;
+    border: 1px solid rgba(244, 142, 70, 0.26);
+    border-radius: 4px;
+    background: rgba(244, 142, 70, 0.06);
+    color: #e19a67;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 0.8px;
+}
+
+.volcano-input-instructions {
+    margin: 13px 0 17px;
+    color: #a59c9a;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.volcano-input-instructions code {
+    color: #f0ad76;
+    font-family: 'DM Mono', Consolas, monospace;
+}
+
+.volcano-instructions-input {
+    display: block;
+    width: 100%;
+    min-height: 180px;
+    resize: vertical;
+    padding: 12px;
+    border: 1px solid rgba(202, 111, 66, 0.24);
+    border-radius: 7px;
+    outline: none;
+    background:
+        linear-gradient(rgba(15, 13, 15, 0.94), rgba(15, 13, 15, 0.94)),
+        repeating-linear-gradient(0deg, transparent 0 23px, rgba(197, 112, 67, 0.08) 24px);
+    box-shadow: inset 0 0 18px rgba(181, 78, 42, 0.07);
+    color: #e8c1a8;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.volcano-instructions-input:focus {
+    border-color: rgba(244, 142, 70, 0.58);
+    box-shadow: 0 0 0 3px rgba(244, 142, 70, 0.08), inset 0 0 18px rgba(181, 78, 42, 0.08);
+}
+
+.volcano-input-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 15px;
+}
+
+.volcano-status,
+.volcano-scan-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #aa7c69;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 0.45px;
+}
+
+.volcano-status-light {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: #ff8248;
+    box-shadow: 0 0 10px rgba(255, 130, 72, 0.78);
+}
+
+.volcano-input-footer .organize-button {
+    border-color: rgba(247, 145, 78, 0.58);
+    background: linear-gradient(110deg, #ed9259, #b44e39);
+    box-shadow: 0 7px 22px rgba(184, 75, 43, 0.18);
+    color: #261713;
+}
+
+.volcano-results {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.42fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 16px;
+}
+
+.volcano-part-two {
+    display: grid;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid rgba(202, 111, 66, 0.28);
+    border-radius: 10px;
+    background:
+        radial-gradient(circle at 90% 8%, rgba(244, 142, 70, 0.1), transparent 38%),
+        linear-gradient(145deg, rgba(33, 25, 27, 0.94), rgba(17, 18, 22, 0.94));
+}
+
+.volcano-part-two-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.volcano-part-two-heading h2 {
+    margin: 8px 0 0;
+    color: #eee1dc;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+}
+
+.volcano-part-two-heading p {
+    margin: 8px 0 0;
+    color: #a59c9a;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.volcano-part-two-button {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid rgba(247, 145, 78, 0.58);
+    border-radius: 7px;
+    background: linear-gradient(110deg, #ed9259, #b44e39);
+    box-shadow: 0 7px 22px rgba(184, 75, 43, 0.18);
+    color: #261713;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 10px;
+    cursor: pointer;
+    transition: filter 120ms ease, transform 120ms ease;
+}
+
+.volcano-part-two-button:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.volcano-part-two-button:disabled {
+    border-color: rgba(202, 111, 66, 0.24);
+    background: linear-gradient(110deg, #433330, #302a2b);
+    box-shadow: none;
+    color: #d09574;
+    cursor: default;
+}
+
+.volcano-part-two-result {
+    padding: 14px;
+    border: 1px solid rgba(202, 111, 66, 0.2);
+    border-radius: 8px;
+    background: linear-gradient(145deg, rgba(17, 14, 14, 0.94), rgba(30, 20, 19, 0.92));
+}
+
+.volcano-target-panel {
+    display: flex;
+    min-height: 340px;
+    flex-direction: column;
+    justify-content: center;
+    border-color: rgba(255, 126, 62, 0.28);
+    background:
+        radial-gradient(circle at 88% 8%, rgba(245, 103, 47, 0.14), transparent 40%),
+        linear-gradient(145deg, #302523, #19191d);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.045),
+        0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.volcano-panel-topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 30px;
+    color: #a58e82;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 0.75px;
+}
+
+.volcano-panel-topline span:first-child {
+    color: #ff9a61;
+}
+
+.volcano-target-label {
+    color: #b6a49b;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 1.3px;
+}
+
+.volcano-coordinate-display {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 16px 12px;
+    border: 5px solid #292627;
+    border-radius: 7px;
+    background:
+        linear-gradient(145deg, rgba(255, 136, 75, 0.045), transparent 55%),
+        #110e0e;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 136, 75, 0.16),
+        inset 0 0 24px rgba(175, 55, 33, 0.13),
+        0 5px 12px rgba(0, 0, 0, 0.3);
+}
+
+.volcano-coordinate-display > div {
+    display: grid;
+    min-width: 0;
+    gap: 8px;
+}
+
+.volcano-coordinate-display > div > span {
+    color: #a46b55;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.volcano-coordinate-display strong {
+    min-width: 0;
+    color: #ffae72;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: clamp(20px, 2.7vw, 32px);
+    font-weight: 500;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 8px rgba(255, 150, 88, 0.46), 0 0 20px rgba(238, 85, 43, 0.24);
+    font-variant-numeric: tabular-nums;
+}
+
+.volcano-coordinate-separator {
+    align-self: end;
+    padding-bottom: 3px;
+    color: #a8684c;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 20px;
+}
+
+.volcano-target-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    color: #f28a5d;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 0.7px;
+}
+
+.volcano-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 26px;
+}
+
+.volcano-stat-grid > div {
+    display: grid;
+    min-width: 0;
+    gap: 5px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(214, 174, 151, 0.13);
+}
+
+.volcano-stat-grid strong {
+    color: #e7d4ca;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.volcano-stat-grid span {
+    color: #9c8276;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 7px;
+    letter-spacing: 0.45px;
+}
+
+.volcano-scan-panel {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    border-color: rgba(202, 111, 66, 0.2);
+}
+
+.volcano-scan-heading {
+    margin-bottom: 14px;
+}
+
+.volcano-scan-heading h3 {
+    margin: 7px 0 0;
+    color: #e6d6cf;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.65px;
+}
+
+.volcano-scan-legend {
+    color: #f28a5d;
+}
+
+.volcano-landscape {
+    position: relative;
+    display: grid;
+    min-height: 300px;
+    overflow: hidden;
+    place-items: center;
+    border: 1px solid rgba(202, 111, 66, 0.2);
+    border-radius: 8px;
+    background:
+        radial-gradient(ellipse at 50% 70%, rgba(255, 92, 40, 0.25), transparent 34%),
+        radial-gradient(ellipse at 50% 54%, rgba(191, 55, 34, 0.17), transparent 58%),
+        repeating-linear-gradient(0deg, rgba(232, 127, 82, 0.025) 0 1px, transparent 1px 4px),
+        #110f12;
+    box-shadow: inset 0 0 35px rgba(179, 52, 34, 0.12);
+}
+
+.volcano-contours {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-image:
+        repeating-radial-gradient(ellipse at 50% 60%, transparent 0 23px, rgba(232, 127, 82, 0.16) 24px 25px, transparent 26px 42px),
+        linear-gradient(160deg, transparent 35%, rgba(223, 73, 42, 0.13) 50%, transparent 70%);
+}
+
+.volcano-contours::before {
+    position: absolute;
+    width: min(58%, 340px);
+    height: 53%;
+    bottom: 8%;
+    border: 1px solid rgba(255, 142, 81, 0.32);
+    border-radius: 48% 52% 7% 8% / 80% 75% 14% 12%;
+    background:
+        linear-gradient(165deg, transparent 36%, rgba(114, 39, 37, 0.7) 37% 43%, rgba(246, 93, 45, 0.35) 44% 46%, transparent 47%),
+        linear-gradient(180deg, #30201f, #191517 78%);
+    box-shadow:
+        0 0 30px rgba(204, 67, 40, 0.18),
+        inset 0 -12px 22px rgba(230, 73, 35, 0.14);
+    clip-path: polygon(50% 0, 97% 100%, 3% 100%);
+    content: "";
+}
+
+.volcano-target-marker {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 7px;
+    margin-top: -6px;
+    color: #ffd08b;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(255, 153, 77, 0.78);
+}
+
+.volcano-target-crosshair {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid rgba(255, 185, 108, 0.88);
+    border-radius: 50%;
+    background: rgba(255, 112, 55, 0.16);
+    box-shadow: 0 0 18px rgba(255, 112, 55, 0.55), inset 0 0 12px rgba(255, 153, 77, 0.25);
+    color: #fff0c8;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.volcano-landscape-coordinate {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    color: #b98062;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 0.4px;
+}
+
+.volcano-scan-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    color: #a27a69;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 7px;
+    letter-spacing: 0.45px;
+}
+
 @keyframes pile-box-in {
     from {
         opacity: 0;
@@ -2968,6 +3403,10 @@ input:focus-visible {
         grid-template-columns: 1fr;
     }
 
+    .volcano-results {
+        grid-template-columns: 1fr;
+    }
+
     .robot-result-panel {
         min-height: 330px;
     }
@@ -3030,12 +3469,25 @@ input:focus-visible {
     .airfield-input-heading,
     .airfield-input-footer,
     .airfield-map-heading,
-    .airfield-map-footer {
+    .airfield-map-footer,
+    .volcano-part-two-heading,
+    .volcano-input-heading,
+    .volcano-input-footer,
+    .volcano-scan-heading,
+    .volcano-scan-footer {
         align-items: flex-start;
         flex-direction: column;
     }
 
     .airfield-input-footer .organize-button {
+        width: 100%;
+    }
+
+    .volcano-input-footer .organize-button {
+        width: 100%;
+    }
+
+    .volcano-part-two-button {
         width: 100%;
     }
 
