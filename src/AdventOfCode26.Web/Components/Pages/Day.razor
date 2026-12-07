@@ -1,0 +1,96 @@
+@page "/2026/day/{DayNumber:int}"
+@inject IAdventDayCatalog DayCatalog
+
+<PageTitle>@(SelectedDay?.Title ?? "Día no encontrado") · Advent of Code</PageTitle>
+
+@if (SelectedDay is null)
+{
+    <section class="not-found-page">
+        <span class="section-kicker">CALENDARIO 2026</span>
+        <h1>Ese día no existe.</h1>
+        <p>El calendario de Advent of Code tiene 25 días.</p>
+        <a class="text-link" href="/">Volver al inicio <span aria-hidden="true">→</span></a>
+    </section>
+}
+else
+{
+    <article class="day-page">
+        <a class="back-link" href="/"><span aria-hidden="true">←</span> Calendario</a>
+        <header class="day-header">
+            <div class="day-heading">
+                <span class="day-kicker">ADVENT OF CODE · 2026</span>
+                <h1>@SelectedDay.Title</h1>
+                <p>Desafío @SelectedDay.Number.ToString("00") de 25</p>
+            </div>
+            <div class="day-header-actions">
+                <a class="explanation-link"
+                   href="@GetExplanationUrl(SelectedDay.Number)"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Abrir enunciado oficial <span aria-hidden="true">↗</span>
+                </a>
+                <span class="availability-badge @(SelectedDay.IsAvailable ? "available" : "")">
+                    <span></span>@(SelectedDay.IsAvailable ? "SOLUCIÓN DISPONIBLE" : "EN PREPARACIÓN")
+                </span>
+            </div>
+        </header>
+
+        @if (!SelectedDay.IsAvailable)
+        {
+            <section class="empty-solution">
+                <div class="empty-icon" aria-hidden="true">✳</div>
+                <span class="section-kicker">TU PRÓXIMO DESAFÍO</span>
+                <h2>La solución de este día aún no está añadida.</h2>
+                <p>
+                    Cuando la implementes, registra el resumen, los resultados y el código en el catálogo
+                    del proyecto Core. Esta página mostrará el contenido automáticamente.
+                </p>
+                <a class="text-link" href="/">Explorar otros días <span aria-hidden="true">→</span></a>
+            </section>
+        }
+        else
+        {
+            @if (!string.IsNullOrWhiteSpace(SelectedDay.Description))
+            {
+                <section class="challenge-card">
+                    <span class="section-kicker">EL DESAFÍO</span>
+                    <p>@SelectedDay.Description</p>
+                </section>
+            }
+
+            <section class="answers-grid" aria-label="Resultados">
+                <article class="answer-card">
+                    <span class="answer-label">PARTE 1</span>
+                    <strong>@(SelectedDay.PartOneAnswer ?? "Pendiente")</strong>
+                </article>
+                <article class="answer-card">
+                    <span class="answer-label">PARTE 2</span>
+                    <strong>@(SelectedDay.PartTwoAnswer ?? "Pendiente")</strong>
+                </article>
+            </section>
+
+            @if (!string.IsNullOrWhiteSpace(SelectedDay.SourceCode))
+            {
+                <section class="code-card">
+                    <div class="code-card-heading">
+                        <div>
+                            <span class="section-kicker">IMPLEMENTACIÓN</span>
+                            <h2>Solución en C#</h2>
+                        </div>
+                        <span class="code-language">C#</span>
+                    </div>
+                    <pre><code>@SelectedDay.SourceCode</code></pre>
+                </section>
+            }
+        }
+    </article>
+}
+
+@code {
+    [Parameter]
+    public int DayNumber { get; set; }
+
+    private AdventDay? SelectedDay => DayCatalog.GetByNumber(DayNumber);
+
+    private static string GetExplanationUrl(int number) => $"https://adventofcode.com/2026/day/{number}";
+}

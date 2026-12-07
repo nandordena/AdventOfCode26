@@ -1,0 +1,70 @@
+@page "/"
+@inject IAdventDayCatalog DayCatalog
+
+<PageTitle>Advent of Code 2026</PageTitle>
+
+<section class="home-page">
+    <div class="hero">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> TU ESPACIO PARA EL RETO DE 2026</div>
+        <h1>Un reto al día.<br /><span>Una solución a la vez.</span></h1>
+        <p class="hero-copy">
+            Explora los desafíos, consulta tus resultados y sigue el progreso de tus soluciones
+            de Advent of Code en un solo lugar.
+        </p>
+        <div class="hero-actions">
+            <a class="primary-button" href="/2026/day/1">Explorar el calendario <span aria-hidden="true">→</span></a>
+            <span class="hero-note">25 días · C# · .NET</span>
+        </div>
+        <div class="hero-decoration" aria-hidden="true">
+            <span class="orbit orbit-one"></span>
+            <span class="orbit orbit-two"></span>
+            <span class="orbit orbit-three"></span>
+            <span class="orbit-core">✳</span>
+        </div>
+    </div>
+
+    <section class="stats-grid" aria-label="Progreso de la temporada">
+        <article class="stat-card">
+            <span class="stat-label">DÍAS DEL CALENDARIO</span>
+            <strong>@DayCatalog.GetAll().Count.ToString("00")</strong>
+            <span class="stat-hint">desafíos por explorar</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-label">SOLUCIONES LISTAS</span>
+            <strong>@DayCatalog.GetAll().Count(day => day.IsAvailable).ToString("00")</strong>
+            <span class="stat-hint">y contando</span>
+        </article>
+        <article class="stat-card stat-card-accent">
+            <span class="stat-label">TEMPORADA ACTUAL</span>
+            <strong>2026</strong>
+            <span class="stat-hint">nuevos retos cada día</span>
+        </article>
+    </section>
+
+    <section class="getting-started">
+        <div class="section-heading">
+            <div>
+                <span class="section-kicker">PRIMEROS PASOS</span>
+                <h2>Tu taller de soluciones</h2>
+            </div>
+            <span class="section-spark" aria-hidden="true">✳</span>
+        </div>
+        <div class="steps-grid">
+            <article class="step-card">
+                <span class="step-number">01</span>
+                <h3>Elige un día</h3>
+                <p>Usa el calendario de la izquierda para abrir la página de cualquier desafío.</p>
+            </article>
+            <article class="step-card">
+                <span class="step-number">02</span>
+                <h3>Añade tu solución</h3>
+                <p>Mantén la lógica en el proyecto Core y registra el resumen y los resultados del día.</p>
+            </article>
+            <article class="step-card">
+                <span class="step-number">03</span>
+                <h3>Verifica y aprende</h3>
+                <p>Ejecuta las pruebas con xUnit y deja cada solución lista para revisar y compartir.</p>
+            </article>
+        </div>
+    </section>
+</section>

@@ -1,0 +1,14 @@
+namespace AdventOfCode26.Core;
+
+public sealed class AdventDayCatalog : IAdventDayCatalog
+{
+    private static readonly IReadOnlyList<AdventDay> Days = Array.AsReadOnly(
+        Enumerable.Range(1, 25)
+            .Select(number => new AdventDay(number, $"Día {number:00}"))
+            .ToArray());
+
+    public IReadOnlyList<AdventDay> GetAll() => Days;
+
+    public AdventDay? GetByNumber(int number) =>
+        Days.FirstOrDefault(day => day.Number == number);
+}
