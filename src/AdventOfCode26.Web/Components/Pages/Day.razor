@@ -29,8 +29,8 @@ else
                    rel="noopener noreferrer">
                     Abrir enunciado oficial <span aria-hidden="true">↗</span>
                 </a>
-                <span class="availability-badge @((SelectedDay.IsAvailable || SelectedDay.Number == 1) ? "available" : "")">
-                    <span></span>@(SelectedDay.Number == 1 ? "ORGANIZADOR INTERACTIVO" : SelectedDay.IsAvailable ? "SOLUCIÓN DISPONIBLE" : "EN PREPARACIÓN")
+                <span class="availability-badge @(SelectedDay.IsAvailable ? "available" : "")">
+                    <span></span>@GetStatusLabel(SelectedDay)
                 </span>
             </div>
         </header>
@@ -38,6 +38,10 @@ else
         @if (SelectedDay.Number == 1)
         {
             <Day01Organizer />
+        }
+        else if (SelectedDay.Number == 2)
+        {
+            <Day02RobotProgram />
         }
         else if (!SelectedDay.IsAvailable)
         {
@@ -97,4 +101,12 @@ else
     private AdventDay? SelectedDay => DayCatalog.GetByNumber(DayNumber);
 
     private static string GetExplanationUrl(int number) => $"https://adventofcode.com/2026/day/{number}";
+
+    private static string GetStatusLabel(AdventDay day) =>
+        day.Number switch
+        {
+            1 => "ORGANIZADOR INTERACTIVO",
+            2 => "SIMULADOR INTERACTIVO",
+            _ => day.IsAvailable ? "SOLUCIÓN DISPONIBLE" : "EN PREPARACIÓN"
+        };
 }

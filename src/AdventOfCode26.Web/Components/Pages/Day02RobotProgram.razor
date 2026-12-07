@@ -1,0 +1,331 @@
+@using System.Text.Json
+@using AdventOfCode26.Core.Days.Day02
+@implements IAsyncDisposable
+@inject Day02Solver Solver
+@inject IJSRuntime JS
+
+<section class="day02-simulator">
+    <div class="robot-program-card">
+        <div class="robot-program-heading">
+            <div>
+                <span class="section-kicker">PROGRAMA DEL ROBOT</span>
+                <h2>Prepara el recorrido</h2>
+            </div>
+            <span class="input-language">r · o · y · g · b · v</span>
+        </div>
+        <p class="robot-program-instructions">
+            Escribe la secuencia de colores que debe visitar. Puedes separar las instrucciones con espacios o saltos de línea.
+        </p>
+        <textarea class="robot-program-input"
+                  @bind="ProgramInput"
+                  @bind:event="oninput"
+                  disabled="@isExecuting"
+                  rows="7"
+                  spellcheck="false"
+                  placeholder="Por ejemplo: orvgb"
+                  aria-label="Programa de movimientos del robot"></textarea>
+        <div class="robot-speed-control">
+            <label for="robot-speed">Velocidad de ejecución</label>
+            <select id="robot-speed" @bind="selectedSpeed" disabled="@isExecuting">
+                <option value="1">1 cs</option>
+                <option value="10">10 cs</option>
+                <option value="100">100 cs</option>
+                <option value="1000">1000 cs</option>
+                <option value="0">Instantáneo</option>
+            </select>
+            <span class="robot-speed-note">cs = comandos por segundo</span>
+        </div>
+        <div class="robot-program-footer">
+            <span class="program-color-key">r rojo · o naranja · y amarillo · g verde · b azul · v violeta</span>
+            @if (isExecuting)
+            {
+                <button class="organize-button robot-stop-button"
+                        type="button"
+                        @onclick="StopExecution">
+                    Detener <span aria-hidden="true">■</span>
+                </button>
+            }
+            else
+            {
+                <button class="organize-button"
+                        type="button"
+                        disabled="@string.IsNullOrWhiteSpace(programInput)"
+                        @onclick="ExecuteProgram">
+                    Ejecutar <span aria-hidden="true">→</span>
+                </button>
+            }
+        </div>
+        @if (validationMessage is not null)
+        {
+            <p class="organizer-error" role="alert">@validationMessage</p>
+        }
+    </div>
+
+    <aside class="robot-result-panel">
+        <span class="result-square-label">RESULTADO</span>
+        <div class="robot-movement-total">
+            <strong @ref="movementCountElement">@displayedTotalMoves</strong>
+            <span @ref="movementUnitElement">@(displayedTotalMoves == 1 ? "movimiento" : "movimientos")</span>
+        </div>
+        <span class="robot-execution-progress" role="status" @ref="progressElement">
+            @(executionPlan is null ? string.Empty : GetExecutionProgressText())
+        </span>
+        <div class="robot-scene">
+            <div class="robot-track-viewport" role="img" aria-label="Camino infinito de luces de colores">
+                <div class="robot-track" @ref="trackElement" style="@TrackStyle">
+                    @for (var offset = 0; offset < TrackMarkerCount; offset++)
+                    {
+                        var waypointIndex = GetWaypointIndex(currentWaypointIndex, offset);
+                        var waypoint = Day02Solver.WaypointCycle[waypointIndex];
+                        <div class="robot-marker" data-offset="@offset">
+                            <span class="waypoint-light @GetLightClass(waypoint.Code)" aria-hidden="true"></span>
+                            <span class="waypoint-code">@waypoint.Code</span>
+                        </div>
+                    }
+                </div>
+                <span class="robot-avatar" aria-hidden="true">🤖</span>
+            </div>
+            <div class="robot-position-caption">
+                <span class="position-color-light @GetLightClass(CurrentWaypoint.Code)"
+                      aria-hidden="true"
+                      @ref="positionColorElement"></span>
+                <span>
+                    @(completedCommands == 0 ? "Posición inicial" : "Última luz alcanzada"):
+                    <strong @ref="positionLabelElement">@CurrentWaypoint.Name (@CurrentWaypoint.Code)</strong>
+                </span>
+            </div>
+        </div>
+    </aside>
+</section>
+
+@code {
+    private const int TrackCenterIndex = 10;
+    private const int TrackMarkerCount = 21;
+    private const int WaypointPitchPixels = 33;
+
+    private string programInput = string.Empty;
+    private Day02ExecutionResult? executionPlan;
+    private string? validationMessage;
+    private int selectedSpeed = 10;
+    private int currentWaypointIndex;
+    private int completedCommands;
+    private long displayedTotalMoves;
+    private bool isExecuting;
+    private bool executionWasStopped;
+    private bool stopRequested;
+    private bool isDisposed;
+    private string? activeAnimationId;
+    private IJSObjectReference? animationModule;
+    private ElementReference trackElement;
+    private ElementReference movementCountElement;
+    private ElementReference movementUnitElement;
+    private ElementReference progressElement;
+    private ElementReference positionColorElement;
+    private ElementReference positionLabelElement;
+
+    private string TrackStyle =>
+        $"--track-offset: 0px; --track-duration: {TrackAnimationDuration};";
+
+    private string TrackAnimationDuration =>
+        selectedSpeed switch
+        {
+            1 => "1000ms",
+            10 => "100ms",
+            100 => "10ms",
+            1000 => "1ms",
+            _ => "0ms"
+        };
+
+    private RobotWaypoint CurrentWaypoint => Day02Solver.WaypointCycle[currentWaypointIndex];
+
+    private string ProgramInput
+    {
+        get => programInput;
+        set
+        {
+            programInput = value;
+            executionPlan = null;
+            validationMessage = null;
+            currentWaypointIndex = 0;
+            completedCommands = 0;
+            displayedTotalMoves = 0;
+            executionWasStopped = false;
+        }
+    }
+
+    private async Task ExecuteProgram()
+    {
+        Day02ExecutionResult plan;
+        try
+        {
+            plan = Solver.ExecuteProgram(programInput);
+            validationMessage = null;
+        }
+        catch (FormatException exception)
+        {
+            validationMessage = exception.Message;
+            return;
+        }
+        catch (ArgumentException exception)
+        {
+            validationMessage = exception.Message;
+            return;
+        }
+
+        executionPlan = plan;
+        currentWaypointIndex = 0;
+        completedCommands = 0;
+        displayedTotalMoves = 0;
+        executionWasStopped = false;
+
+        if (selectedSpeed == 0)
+        {
+            currentWaypointIndex = plan.FinalWaypointIndex;
+            completedCommands = plan.Steps.Count;
+            displayedTotalMoves = plan.TotalMoves;
+            return;
+        }
+
+        activeAnimationId = Guid.NewGuid().ToString("N");
+        stopRequested = false;
+        isExecuting = true;
+
+        try
+        {
+            if (animationModule is null)
+            {
+                animationModule = await JS.InvokeAsync<IJSObjectReference>(
+                    "import",
+                    "/js/day02-robot-program.js");
+            }
+
+            if (isDisposed)
+            {
+                await animationModule.DisposeAsync();
+                animationModule = null;
+                return;
+            }
+
+            StateHasChanged();
+            await Task.Yield();
+            if (stopRequested)
+            {
+                executionWasStopped = true;
+                return;
+            }
+
+            var steps = plan.Steps
+                .Select(step => new
+                {
+                    instruction = step.Instruction.ToString(),
+                    distance = step.Distance,
+                    waypointIndex = step.WaypointIndex,
+                    movesAfterInstruction = step.MovesAfterInstruction
+                })
+                .ToArray();
+            var waypoints = Day02Solver.WaypointCycle
+                .Select(waypoint => new
+                {
+                    code = waypoint.Code.ToString(),
+                    name = waypoint.Name,
+                    className = GetLightClass(waypoint.Code)
+                })
+                .ToArray();
+
+            var animationResult = await animationModule.InvokeAsync<JsonElement>(
+                "play",
+                activeAnimationId,
+                trackElement,
+                movementCountElement,
+                movementUnitElement,
+                progressElement,
+                positionColorElement,
+                positionLabelElement,
+                steps,
+                waypoints,
+                TrackCenterIndex,
+                WaypointPitchPixels,
+                selectedSpeed);
+
+            if (isDisposed)
+            {
+                return;
+            }
+
+            completedCommands = animationResult.GetProperty("completedCommands").GetInt32();
+            displayedTotalMoves = animationResult.GetProperty("totalMoves").GetInt64();
+            currentWaypointIndex = animationResult.GetProperty("currentWaypointIndex").GetInt32();
+            executionWasStopped = animationResult.GetProperty("stopped").GetBoolean();
+        }
+        catch (JSException exception)
+        {
+            validationMessage = $"No se pudo ejecutar la animación: {exception.Message}";
+        }
+        finally
+        {
+            activeAnimationId = null;
+            isExecuting = false;
+            stopRequested = false;
+        }
+    }
+
+    private async Task StopExecution()
+    {
+        stopRequested = true;
+        if (animationModule is not null && activeAnimationId is not null)
+        {
+            await animationModule.InvokeVoidAsync("stop", activeAnimationId);
+        }
+    }
+
+    private string GetExecutionProgressText()
+    {
+        if (executionWasStopped)
+        {
+            return $"Ejecución detenida tras {completedCommands} comandos";
+        }
+
+        return $"{completedCommands} comandos ejecutados";
+    }
+
+    private static int GetWaypointIndex(int currentIndex, int offset)
+    {
+        var cycleLength = Day02Solver.WaypointCycle.Count;
+        var index = (currentIndex + offset - TrackCenterIndex) % cycleLength;
+        return (index + cycleLength) % cycleLength;
+    }
+
+    private static string GetLightClass(char code) =>
+        code switch
+        {
+            'r' => "light-red",
+            'o' => "light-orange",
+            'y' => "light-yellow",
+            'g' => "light-green",
+            'b' => "light-blue",
+            'v' => "light-violet",
+            _ => "light-red"
+        };
+
+    public async ValueTask DisposeAsync()
+    {
+        isDisposed = true;
+        if (animationModule is null)
+        {
+            return;
+        }
+
+        try
+        {
+            if (activeAnimationId is not null)
+            {
+                await animationModule.InvokeVoidAsync("stop", activeAnimationId);
+            }
+
+            await animationModule.DisposeAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

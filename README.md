@@ -2,7 +2,7 @@
 
 Cada año me propongo regalarme un nuevo lenguaje de programación aceptando el reto de Advent of Code. En este repositorio dejo mis respuestas a esos desafíos para compartirlas.
 
-Este año, los experimentos y soluciones están hechos en .NET. El sitio Blazor permite recorrer los 25 días, consultar sus resultados y ver el código de cada solución. El Día 1 incluye un organizador interactivo para contar los identificadores pegados, visualizar sus repeticiones y calcular el producto de los tres más frecuentes.
+Este año, los experimentos y soluciones están hechos en .NET. El sitio Blazor permite recorrer los 25 días, consultar sus resultados y ver el código de cada solución. El Día 1 incluye un organizador interactivo para contar los identificadores pegados, visualizar sus repeticiones y calcular el producto de los tres más frecuentes. El Día 2 simula un robot que recorre el ciclo de luces según el programa introducido.
 
 ## Requisitos
 
