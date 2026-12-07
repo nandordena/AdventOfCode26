@@ -59,9 +59,25 @@ public sealed class AdventDayCatalogTests
     }
 
     [Fact]
-    public void PendingDay_IsNotAvailable()
+    public void DayFourBarcodeRepair_IsAvailable()
     {
         var day = Assert.IsType<AdventDay>(catalog.GetByNumber(4));
+
+        Assert.True(day.IsAvailable);
+    }
+
+    [Fact]
+    public void DayFiveMicrowave_IsAvailable()
+    {
+        var day = Assert.IsType<AdventDay>(catalog.GetByNumber(5));
+
+        Assert.True(day.IsAvailable);
+    }
+
+    [Fact]
+    public void PendingDay_IsNotAvailable()
+    {
+        var day = Assert.IsType<AdventDay>(catalog.GetByNumber(6));
 
         Assert.False(day.IsAvailable);
     }

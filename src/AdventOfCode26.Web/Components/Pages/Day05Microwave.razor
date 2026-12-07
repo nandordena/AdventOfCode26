@@ -1,0 +1,146 @@
+@using System.Globalization
+@using AdventOfCode26.Core.Days.Day05
+@inject Day05Solver Solver
+
+<section class="day05-microwave">
+    <div class="microwave-input-card">
+        <div class="microwave-input-heading">
+            <div>
+                <span class="section-kicker">BOTONES DEL MICROONDAS</span>
+                <h2>Explora los tiempos alcanzables</h2>
+            </div>
+            <span class="input-language">HASTA 3 PULSACIONES</span>
+        </div>
+        <p class="microwave-input-instructions">
+            Introduce los botones disponibles entre corchetes. Sepáralos con espacios o saltos de línea.
+        </p>
+        <textarea class="microwave-buttons-input"
+                  @bind="PuzzleInput"
+                  @bind:event="oninput"
+                  rows="5"
+                  spellcheck="false"
+                  placeholder=" [9] [*9] [/2] [1-&gt;9] [oct] [bksp]"
+                  aria-label="Botones disponibles del microondas"></textarea>
+        <div class="microwave-input-footer">
+                      <span class="microwave-start-note">
+                          <span class="microwave-status-light" aria-hidden="true"></span>
+                          La pantalla empieza en <strong>0</strong>.
+                      </span>
+            <button class="organize-button"
+                    type="button"
+                    disabled="@string.IsNullOrWhiteSpace(puzzleInput)"
+                    @onclick="Explore">
+                Explorar <span aria-hidden="true">→</span>
+            </button>
+        </div>
+        @if (validationMessage is not null)
+        {
+            <p class="organizer-error" role="alert">@validationMessage</p>
+        }
+    </div>
+
+    @if (reachabilityResult is { } result)
+    {
+        <div class="microwave-results">
+            <aside class="microwave-total-panel" aria-live="polite">
+                <span class="result-square-label">RESULTADO</span>
+                <div class="microwave-digital-display">
+                    <span class="microwave-display-caption">SUMA ALCANZABLE</span>
+                    <strong>@result.Sum.ToString(CultureInfo.InvariantCulture)</strong>
+                    <span class="microwave-display-status">
+                        <span class="microwave-status-light" aria-hidden="true"></span>
+                        LISTO
+                    </span>
+                </div>
+                <span class="microwave-count-caption">
+                    @result.ReachableNumbers.Count @(result.ReachableNumbers.Count == 1 ? "valor único" : "valores únicos")
+                </span>
+            </aside>
+
+            <section class="microwave-detail-panel">
+                <header class="microwave-detail-heading">
+                    <div>
+                        <span class="section-kicker">NÚMEROS ALCANZABLES</span>
+                        <p>Valores distintos tras 0, 1, 2 o 3 pulsaciones.</p>
+                    </div>
+                    <span class="microwave-number-count">@result.ReachableNumbers.Count VALORES</span>
+                </header>
+
+                <div class="microwave-keypad">
+                    <div class="microwave-keypad-heading">
+                        <span>TECLAS DISPONIBLES</span>
+                        <span>@result.Buttons.Count TECLAS</span>
+                    </div>
+                    <div class="microwave-available-buttons" aria-label="Botones disponibles">
+                        @foreach (var button in result.Buttons)
+                        {
+                            <span class="microwave-button-chip"
+                                  title="@GetOperationName(button.Operation)">@button.Label</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="microwave-number-grid-wrap"
+                     tabindex="0"
+                     aria-label="Números alcanzables; desplázate para ver más valores">
+                    <div class="microwave-number-grid" role="list">
+                        @foreach (var number in result.ReachableNumbers)
+                        {
+                            <span class="microwave-number-chip" role="listitem">
+                                @number.ToString(CultureInfo.InvariantCulture)
+                            </span>
+                        }
+                    </div>
+                </div>
+            </section>
+        </div>
+    }
+</section>
+
+@code {
+    private string puzzleInput = string.Empty;
+    private Day05ReachabilityResult? reachabilityResult;
+    private string? validationMessage;
+
+    private string PuzzleInput
+    {
+        get => puzzleInput;
+        set
+        {
+            puzzleInput = value;
+            reachabilityResult = null;
+            validationMessage = null;
+        }
+    }
+
+    private void Explore()
+    {
+        try
+        {
+            reachabilityResult = Solver.Analyze(puzzleInput);
+            validationMessage = null;
+        }
+        catch (FormatException exception)
+        {
+            reachabilityResult = null;
+            validationMessage = exception.Message;
+        }
+        catch (ArgumentException exception)
+        {
+            reachabilityResult = null;
+            validationMessage = exception.Message;
+        }
+    }
+
+    private static string GetOperationName(Day05ButtonOperation operation) =>
+        operation switch
+        {
+            Day05ButtonOperation.Append => "Añadir dígitos",
+            Day05ButtonOperation.Multiply => "Multiplicar",
+            Day05ButtonOperation.Divide => "Dividir",
+            Day05ButtonOperation.Replace => "Reemplazar dígitos",
+            Day05ButtonOperation.Octal => "Convertir a octal",
+            Day05ButtonOperation.Backspace => "Borrar último dígito",
+            _ => throw new ArgumentOutOfRangeException(nameof(operation), operation, "Operación no válida.")
+        };
+}

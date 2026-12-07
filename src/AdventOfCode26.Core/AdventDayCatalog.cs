@@ -9,6 +9,8 @@ public sealed class AdventDayCatalog : IAdventDayCatalog
                 1 => new AdventDay(number, $"Día {number:00}", "Organizador interactivo de identificadores."),
                 2 => new AdventDay(number, $"Día {number:00}", "Simulador de recorrido para un robot."),
                 3 => new AdventDay(number, $"Día {number:00}", "Analizador visual de cuadrados formados por árboles."),
+                4 => new AdventDay(number, $"Día {number:00}", "Reparador de códigos de barras con instrucciones mínimas."),
+                5 => new AdventDay(number, $"Día {number:00}", "Explorador de tiempos alcanzables en un microondas."),
                 _ => new AdventDay(number, $"Día {number:00}")
             })
             .ToArray());

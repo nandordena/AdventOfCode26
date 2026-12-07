@@ -1,0 +1,186 @@
+@using AdventOfCode26.Core.Days.Day04
+@inject Day04Solver Solver
+
+<section class="day04-barcode-repair">
+    <div class="barcode-input-card">
+        <div class="barcode-input-heading">
+            <div>
+                <span class="section-kicker">ENTRADA DEL DESAFÍO</span>
+                <h2>Repara los códigos de barras</h2>
+            </div>
+            <span class="input-language">r · o · y · g · b · v · ?</span>
+        </div>
+        <p class="barcode-input-instructions">
+            Pega un código por línea. Cada ? puede reemplazarse por cualquier color.
+        </p>
+        <textarea class="barcode-list-input"
+                  @bind="PuzzleInput"
+                  @bind:event="oninput"
+                  rows="7"
+                  spellcheck="false"
+                  placeholder="rgbrgbrgbr&#10;?rv&#10;o??v???y"
+                  aria-label="Lista de códigos de barras"></textarea>
+        <div class="barcode-input-footer">
+            <span class="barcode-color-key">r rojo · o naranja · y amarillo · g verde · b azul · v violeta</span>
+            <button class="organize-button"
+                    type="button"
+                    disabled="@string.IsNullOrWhiteSpace(puzzleInput)"
+                    @onclick="Repair">
+                Reparar <span aria-hidden="true">→</span>
+            </button>
+        </div>
+        @if (validationMessage is not null)
+        {
+            <p class="organizer-error" role="alert">@validationMessage</p>
+        }
+    </div>
+
+    @if (repairResult is { } result)
+    {
+        <div class="barcode-repair-results">
+            <aside class="barcode-total-panel" aria-live="polite">
+                <span class="result-square-label">RESULTADO</span>
+                <strong>@result.TotalInstructions</strong>
+                <span class="barcode-total-caption">
+                    @(result.TotalInstructions == 1 ? "instrucción necesaria" : "instrucciones necesarias")
+                </span>
+                <span class="barcode-count-caption">
+                    @result.Barcodes.Count @(result.Barcodes.Count == 1 ? "código reparado" : "códigos reparados")
+                </span>
+            </aside>
+
+            <section class="barcode-breakdown">
+                <header class="barcode-breakdown-heading">
+                    <span class="section-kicker">DETALLE DE IMPRESIÓN</span>
+                    <span class="barcode-breakdown-count">@result.Barcodes.Count CÓDIGOS</span>
+                </header>
+
+                <div class="barcode-table-wrap"
+                     tabindex="0"
+                     aria-label="Detalle de códigos reparados; desplázate para ver más filas">
+                    <table class="barcode-repair-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">DAÑO</th>
+                                <th scope="col">INSTRUCCIÓN</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <Virtualize TItem="Day04BarcodeResult"
+                                        Items="@barcodeItems"
+                                        Context="barcode"
+                                        ItemSize="60"
+                                        OverscanCount="5"
+                                        SpacerElement="tr">
+                                <ItemContent>
+                                    <tr>
+                                        <td>
+                                            <div class="barcode-printed-label">
+                                                <span class="barcode-source-bars" aria-hidden="true">
+                                                    @foreach (var color in barcode.Barcode)
+                                                    {
+                                                        <span class="barcode-source-bar @GetBarcodeBarClass(color)"></span>
+                                                    }
+                                                </span>
+                                                <code class="barcode-value">@barcode.Barcode</code>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="barcode-instruction-sequence"
+                                                 aria-label="@GetInstructionLabel(barcode)">
+                                                @foreach (var instruction in barcode.Instructions)
+                                                {
+                                                    <span class="barcode-instruction-chip @GetColorClass(instruction)"
+                                                          title="@GetColorName(instruction)"
+                                                          aria-hidden="true">@instruction</span>
+                                                }
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </ItemContent>
+                            </Virtualize>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    }
+</section>
+
+@code {
+    private string puzzleInput = string.Empty;
+    private Day04ReprintResult? repairResult;
+    private string? validationMessage;
+    private ICollection<Day04BarcodeResult> barcodeItems = Array.Empty<Day04BarcodeResult>();
+
+    private string PuzzleInput
+    {
+        get => puzzleInput;
+        set
+        {
+            puzzleInput = value;
+            repairResult = null;
+            barcodeItems = Array.Empty<Day04BarcodeResult>();
+            validationMessage = null;
+        }
+    }
+
+    private void Repair()
+    {
+        try
+        {
+            repairResult = Solver.Repair(puzzleInput);
+            barcodeItems = repairResult.Barcodes.ToList();
+            validationMessage = null;
+        }
+        catch (FormatException exception)
+        {
+            repairResult = null;
+            barcodeItems = Array.Empty<Day04BarcodeResult>();
+            validationMessage = exception.Message;
+        }
+        catch (ArgumentException exception)
+        {
+            repairResult = null;
+            barcodeItems = Array.Empty<Day04BarcodeResult>();
+            validationMessage = exception.Message;
+        }
+    }
+
+    private static string GetInstructionLabel(Day04BarcodeResult barcode) =>
+        $"Instrucciones: {barcode.Instructions}, {barcode.InstructionCount} en total";
+
+    private static string GetColorClass(char color) =>
+        color switch
+        {
+            'r' => "barcode-color-red",
+            'o' => "barcode-color-orange",
+            'y' => "barcode-color-yellow",
+            'g' => "barcode-color-green",
+            'b' => "barcode-color-blue",
+            'v' => "barcode-color-violet",
+            _ => throw new ArgumentOutOfRangeException(nameof(color), color, "Color no válido.")
+        };
+
+    private static string GetColorName(char color) =>
+        color switch
+        {
+            'r' => "Rojo",
+            'o' => "Naranja",
+            'y' => "Amarillo",
+            'g' => "Verde",
+            'b' => "Azul",
+            'v' => "Violeta",
+            _ => throw new ArgumentOutOfRangeException(nameof(color), color, "Color no válido.")
+        };
+
+    private static string GetBarcodeBarClass(char color) =>
+        color switch
+        {
+            'r' or 'g' => "barcode-bar-narrow",
+            'o' or 'b' => "barcode-bar-medium",
+            'y' or 'v' => "barcode-bar-wide",
+            '?' => "barcode-bar-damaged",
+            _ => throw new ArgumentOutOfRangeException(nameof(color), color, "Color no válido.")
+        };
+}

@@ -47,6 +47,14 @@ else
         {
             <Day03TreeMap />
         }
+        else if (SelectedDay.Number == 4)
+        {
+            <Day04BarcodeRepair />
+        }
+        else if (SelectedDay.Number == 5)
+        {
+            <Day05Microwave />
+        }
         else if (!SelectedDay.IsAvailable)
         {
             <section class="empty-solution">
@@ -112,6 +120,8 @@ else
             1 => "ORGANIZADOR INTERACTIVO",
             2 => "SIMULADOR INTERACTIVO",
             3 => "ANALIZADOR INTERACTIVO",
+            4 => "REPARADOR INTERACTIVO",
+            5 => "SIMULADOR INTERACTIVO",
             _ => day.IsAvailable ? "SOLUCIÓN DISPONIBLE" : "EN PREPARACIÓN"
         };
 }
