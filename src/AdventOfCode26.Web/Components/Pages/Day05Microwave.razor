@@ -94,12 +94,56 @@
                 </div>
             </section>
         </div>
+
+        <section class="microwave-part-two" aria-labelledby="microwave-part-two-title">
+            <header class="microwave-part-two-heading">
+                <div>
+                    <span class="section-kicker">PARTE 2 · DESBLOQUEADA</span>
+                    <h2 id="microwave-part-two-title">Explora todos los tiempos alcanzables</h2>
+                    <p>La pantalla admite hasta cuatro cifras y puedes pulsar los botones tantas veces como quieras.</p>
+                </div>
+                <button class="microwave-part-two-button"
+                        type="button"
+                        disabled="@(partTwoResult is not null)"
+                        @onclick="ExplorePartTwo">
+                    @(partTwoResult is null ? "Calcular Parte 2 →" : "Parte 2 calculada ✓")
+                </button>
+            </header>
+
+            @if (partTwoResult is { } allReachableResult)
+            {
+                <div class="microwave-part-two-summary" aria-live="polite">
+                    <div>
+                        <span class="microwave-display-caption">SUMA DE TODOS LOS VALORES</span>
+                        <strong>@allReachableResult.Sum.ToString(CultureInfo.InvariantCulture)</strong>
+                    </div>
+                    <span>
+                        @allReachableResult.ReachableNumbers.Count
+                        @(allReachableResult.ReachableNumbers.Count == 1 ? "valor único" : "valores únicos")
+                    </span>
+                </div>
+
+                <div class="microwave-number-grid-wrap"
+                     tabindex="0"
+                     aria-label="Todos los números alcanzables; desplázate para ver más valores">
+                    <div class="microwave-number-grid" role="list">
+                        @foreach (var number in allReachableResult.ReachableNumbers)
+                        {
+                            <span class="microwave-number-chip" role="listitem">
+                                @number.ToString(CultureInfo.InvariantCulture)
+                            </span>
+                        }
+                    </div>
+                </div>
+            }
+        </section>
     }
 </section>
 
 @code {
     private string puzzleInput = string.Empty;
     private Day05ReachabilityResult? reachabilityResult;
+    private Day05ReachabilityResult? partTwoResult;
     private string? validationMessage;
 
     private string PuzzleInput
@@ -109,6 +153,7 @@
         {
             puzzleInput = value;
             reachabilityResult = null;
+            partTwoResult = null;
             validationMessage = null;
         }
     }
@@ -118,16 +163,38 @@
         try
         {
             reachabilityResult = Solver.Analyze(puzzleInput);
+            partTwoResult = null;
             validationMessage = null;
         }
         catch (FormatException exception)
         {
             reachabilityResult = null;
+            partTwoResult = null;
             validationMessage = exception.Message;
         }
         catch (ArgumentException exception)
         {
             reachabilityResult = null;
+            partTwoResult = null;
+            validationMessage = exception.Message;
+        }
+    }
+
+    private void ExplorePartTwo()
+    {
+        try
+        {
+            partTwoResult = Solver.AnalyzePartTwo(puzzleInput);
+            validationMessage = null;
+        }
+        catch (FormatException exception)
+        {
+            partTwoResult = null;
+            validationMessage = exception.Message;
+        }
+        catch (ArgumentException exception)
+        {
+            partTwoResult = null;
             validationMessage = exception.Message;
         }
     }

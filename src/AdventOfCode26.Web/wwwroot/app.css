@@ -2197,6 +2197,102 @@ input:focus-visible {
     gap: 16px;
 }
 
+.microwave-part-two {
+    display: grid;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid rgba(168, 151, 255, 0.24);
+    border-radius: 10px;
+    background:
+        radial-gradient(circle at 90% 8%, rgba(168, 151, 255, 0.1), transparent 38%),
+        linear-gradient(140deg, rgba(23, 27, 38, 0.92), rgba(17, 20, 29, 0.9));
+}
+
+.microwave-part-two-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.microwave-part-two-heading h2 {
+    margin: 8px 0 0;
+    color: #e2e3eb;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+}
+
+.microwave-part-two-heading p {
+    margin: 8px 0 0;
+    color: #969dad;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.microwave-part-two-button {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid rgba(179, 240, 150, 0.55);
+    border-radius: 7px;
+    background: linear-gradient(110deg, #a9e884, #70bd65);
+    box-shadow: 0 7px 22px rgba(107, 190, 96, 0.12);
+    color: #142019;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 10px;
+    cursor: pointer;
+    transition: filter 120ms ease, transform 120ms ease;
+}
+
+.microwave-part-two-button:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.microwave-part-two-button:disabled {
+    border-color: rgba(168, 151, 255, 0.28);
+    background: linear-gradient(110deg, #444050, #34343f);
+    box-shadow: none;
+    color: #b6aaff;
+    cursor: default;
+}
+
+.microwave-part-two-summary {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px;
+    border: 1px solid rgba(121, 204, 150, 0.18);
+    border-radius: 8px;
+    background: linear-gradient(145deg, #08110f, #0d1915);
+}
+
+.microwave-part-two-summary > div {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+}
+
+.microwave-part-two-summary strong {
+    color: #b4ff91;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 500;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 12px rgba(138, 238, 119, 0.3);
+    font-variant-numeric: tabular-nums;
+}
+
+.microwave-part-two-summary > span {
+    flex: 0 0 auto;
+    color: #858c9d;
+    font-size: 10px;
+}
+
 .microwave-total-panel {
     display: flex;
     min-height: 300px;
@@ -2374,6 +2470,339 @@ input:focus-visible {
     text-shadow: 0 0 7px rgba(151, 238, 139, 0.28);
 }
 
+.day06-airfield {
+    display: grid;
+    gap: 16px;
+}
+
+.airfield-input-card,
+.airfield-map-panel,
+.airfield-center-panel {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid rgba(89, 169, 169, 0.2);
+    border-radius: 10px;
+    background: linear-gradient(145deg, rgba(20, 28, 35, 0.94), rgba(12, 19, 25, 0.92));
+}
+
+.airfield-input-heading,
+.airfield-map-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.airfield-input-heading h2 {
+    margin: 8px 0 0;
+    color: #dce8e7;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.4px;
+}
+
+.airfield-manual-tag {
+    flex: 0 0 auto;
+    padding: 6px 9px;
+    border: 1px solid rgba(233, 178, 91, 0.24);
+    border-radius: 4px;
+    background: rgba(233, 178, 91, 0.06);
+    color: #d8aa61;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 0.8px;
+}
+
+.airfield-input-instructions {
+    margin: 13px 0 17px;
+    color: #9da8ad;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.airfield-input-instructions code {
+    color: #a4d8d1;
+    font-family: 'DM Mono', Consolas, monospace;
+}
+
+.airfield-manual-input {
+    display: block;
+    width: 100%;
+    min-height: 160px;
+    resize: vertical;
+    padding: 12px;
+    border: 1px solid rgba(89, 169, 169, 0.22);
+    border-radius: 7px;
+    outline: none;
+    background:
+        linear-gradient(rgba(7, 14, 18, 0.94), rgba(7, 14, 18, 0.94)),
+        repeating-linear-gradient(0deg, transparent 0 23px, rgba(97, 150, 151, 0.08) 24px);
+    box-shadow: inset 0 0 18px rgba(70, 165, 161, 0.07);
+    color: #c4e7df;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.airfield-manual-input:focus {
+    border-color: rgba(100, 203, 189, 0.56);
+    box-shadow: 0 0 0 3px rgba(77, 181, 169, 0.08), inset 0 0 18px rgba(70, 165, 161, 0.08);
+}
+
+.airfield-input-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 15px;
+}
+
+.airfield-status,
+.airfield-map-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #7e9c9b;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 0.45px;
+}
+
+.airfield-status-light {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: #73d5b6;
+    box-shadow: 0 0 9px rgba(115, 213, 182, 0.7);
+}
+
+.airfield-input-footer .organize-button {
+    border-color: rgba(111, 201, 185, 0.52);
+    background: linear-gradient(110deg, #6cc8b6, #458d8b);
+    box-shadow: 0 7px 22px rgba(69, 141, 139, 0.16);
+    color: #102120;
+}
+
+.airfield-results {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.34fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 16px;
+}
+
+.airfield-center-panel {
+    display: flex;
+    min-height: 320px;
+    flex-direction: column;
+    justify-content: center;
+    border-color: rgba(233, 178, 91, 0.25);
+    background:
+        radial-gradient(circle at 90% 8%, rgba(233, 178, 91, 0.1), transparent 40%),
+        linear-gradient(145deg, #252b2e, #151b20);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.airfield-panel-code {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 30px;
+    color: #829393;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.airfield-panel-code span:first-child {
+    color: #e2b464;
+}
+
+.airfield-center-label {
+    color: #a1aeae;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.airfield-center-display {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 16px 14px;
+    border: 5px solid #252b2a;
+    border-radius: 7px;
+    background: linear-gradient(145deg, rgba(233, 178, 91, 0.035), transparent 55%), #091210;
+    box-shadow:
+        inset 0 0 0 1px rgba(233, 178, 91, 0.16),
+        inset 0 0 22px rgba(83, 180, 108, 0.08),
+        0 5px 12px rgba(0, 0, 0, 0.28);
+}
+
+.airfield-center-display > span {
+    color: #758b80;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.airfield-center-display strong {
+    color: #f0c875;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: clamp(42px, 5vw, 58px);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-shadow: 0 0 8px rgba(240, 200, 117, 0.48), 0 0 22px rgba(233, 178, 91, 0.25);
+    font-variant-numeric: tabular-nums;
+}
+
+.airfield-center-caption {
+    margin-top: 11px;
+    color: #73bda6;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 0.65px;
+}
+
+.airfield-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.airfield-stat-grid > div {
+    display: grid;
+    gap: 5px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(173, 194, 187, 0.12);
+}
+
+.airfield-stat-grid strong {
+    color: #d6e0dd;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.airfield-stat-grid span {
+    color: #79888a;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 7px;
+    letter-spacing: 0.55px;
+}
+
+.airfield-map-panel {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    border-color: rgba(89, 169, 169, 0.2);
+}
+
+.airfield-map-heading {
+    margin-bottom: 14px;
+}
+
+.airfield-map-heading h3 {
+    margin: 7px 0 0;
+    color: #dce8e7;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+}
+
+.airfield-map-legend {
+    color: #d6b36c;
+}
+
+.airfield-map-legend .airfield-status-light {
+    background: #f0c875;
+    box-shadow: 0 0 9px rgba(240, 200, 117, 0.7);
+}
+
+.airfield-map-scroll {
+    max-height: min(560px, 62vh);
+    overflow: auto;
+    padding: 18px;
+    border: 1px solid rgba(89, 169, 169, 0.16);
+    border-radius: 8px;
+    background:
+        radial-gradient(ellipse at center, rgba(43, 105, 105, 0.12), transparent 70%),
+        repeating-linear-gradient(0deg, rgba(114, 151, 152, 0.025) 0 1px, transparent 1px 4px),
+        #091216;
+    box-shadow: inset 0 0 22px rgba(30, 106, 103, 0.08);
+}
+
+.airfield-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--airfield-grid-size), 64px);
+    grid-template-rows: repeat(var(--airfield-grid-size), 64px);
+    width: max-content;
+    margin: auto;
+    background-image:
+        linear-gradient(to right, transparent calc(50% - 1px), rgba(78, 177, 168, 0.56) 50%, transparent calc(50% + 1px)),
+        linear-gradient(to bottom, transparent calc(50% - 1px), rgba(78, 177, 168, 0.56) 50%, transparent calc(50% + 1px));
+    background-position: center center;
+    background-size: 64px 64px;
+}
+
+.airfield-cell {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    place-items: center;
+}
+
+.airfield-node {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    padding: 2px;
+    border: 1px solid rgba(107, 197, 181, 0.5);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #2c6661, #102725 70%);
+    box-shadow:
+        inset 0 1px 2px rgba(222, 255, 244, 0.18),
+        0 0 11px rgba(75, 181, 163, 0.22);
+    color: #b7e5d8;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 10px;
+    line-height: 1;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 7px rgba(153, 241, 212, 0.35);
+}
+
+.airfield-cell.center-light .airfield-node {
+    border-color: #f0c875;
+    background: radial-gradient(circle at 35% 30%, #ffe6a1, #987044 72%);
+    box-shadow:
+        0 0 0 5px rgba(240, 200, 117, 0.1),
+        0 0 19px rgba(240, 200, 117, 0.62);
+    color: #221c11;
+    text-shadow: none;
+}
+
+.airfield-map-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    color: #7e9291;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 7px;
+    letter-spacing: 0.6px;
+}
+
 @keyframes pile-box-in {
     from {
         opacity: 0;
@@ -2535,6 +2964,10 @@ input:focus-visible {
         grid-template-columns: 1fr;
     }
 
+    .airfield-results {
+        grid-template-columns: 1fr;
+    }
+
     .robot-result-panel {
         min-height: 330px;
     }
@@ -2592,9 +3025,18 @@ input:focus-visible {
     .barcode-input-footer,
     .barcode-breakdown-heading,
     .microwave-input-footer,
-    .microwave-detail-heading {
+    .microwave-detail-heading,
+    .microwave-part-two-heading,
+    .airfield-input-heading,
+    .airfield-input-footer,
+    .airfield-map-heading,
+    .airfield-map-footer {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .airfield-input-footer .organize-button {
+        width: 100%;
     }
 
     .microwave-number-grid {

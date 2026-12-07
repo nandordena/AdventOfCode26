@@ -19,6 +19,24 @@ public sealed class Day05SolverTests
     }
 
     [Fact]
+    public void AnalyzePartTwo_SumsEveryDistinctNumberReachableWithFourDigitLimit()
+    {
+        var result = solver.AnalyzePartTwo("[9] [*9] [/2] [1->9] [oct] [bksp]");
+
+        Assert.Equal(new BigInteger(35332647), result.Sum);
+        Assert.All(result.ReachableNumbers, number => Assert.InRange(number, BigInteger.Zero, new BigInteger(9999)));
+    }
+
+    [Fact]
+    public void AnalyzePartTwo_LeavesDisplayUnchangedWhenButtonWouldExceedFourDigits()
+    {
+        var result = solver.AnalyzePartTwo("[4096] [*2]");
+
+        Assert.Equal("0,4096,8192", string.Join(",", result.ReachableNumbers));
+        Assert.Equal(new BigInteger(12288), result.Sum);
+    }
+
+    [Fact]
     public void Analyze_AppendsAndReplacesMultiDigitValues()
     {
         var result = solver.Analyze("[12] [12->3]");

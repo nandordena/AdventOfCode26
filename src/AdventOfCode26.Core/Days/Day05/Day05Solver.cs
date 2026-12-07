@@ -7,6 +7,7 @@ namespace AdventOfCode26.Core.Days.Day05;
 public sealed class Day05Solver
 {
     private const int MaximumPresses = 3;
+    private const int MaximumDisplayValue = 9_999;
     private static readonly Regex ButtonPattern = new(
         @"\[(?<label>[^\[\]]+)\]",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
@@ -33,6 +34,41 @@ public sealed class Day05Solver
             currentNumbers = nextNumbers;
         }
 
+        return CreateResult(buttons, reachableNumbers);
+    }
+
+    public Day05ReachabilityResult AnalyzePartTwo(string puzzleInput)
+    {
+        ArgumentNullException.ThrowIfNull(puzzleInput);
+        var buttons = ParseButtons(puzzleInput);
+        var reachableNumbers = new HashSet<BigInteger> { BigInteger.Zero };
+        var numbersToExplore = new Queue<BigInteger>();
+        numbersToExplore.Enqueue(BigInteger.Zero);
+
+        while (numbersToExplore.TryDequeue(out var number))
+        {
+            foreach (var button in buttons)
+            {
+                var nextNumber = PressButton(number, button);
+                if (nextNumber > MaximumDisplayValue)
+                {
+                    nextNumber = number;
+                }
+
+                if (reachableNumbers.Add(nextNumber))
+                {
+                    numbersToExplore.Enqueue(nextNumber);
+                }
+            }
+        }
+
+        return CreateResult(buttons, reachableNumbers);
+    }
+
+    private static Day05ReachabilityResult CreateResult(
+        List<Day05Button> buttons,
+        HashSet<BigInteger> reachableNumbers)
+    {
         var orderedNumbers = reachableNumbers
             .OrderBy(number => number)
             .ToArray();
