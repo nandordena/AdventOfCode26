@@ -43,6 +43,10 @@ else
         {
             <Day02RobotProgram />
         }
+        else if (SelectedDay.Number == 3)
+        {
+            <Day03TreeMap />
+        }
         else if (!SelectedDay.IsAvailable)
         {
             <section class="empty-solution">
@@ -107,6 +111,7 @@ else
         {
             1 => "ORGANIZADOR INTERACTIVO",
             2 => "SIMULADOR INTERACTIVO",
+            3 => "ANALIZADOR INTERACTIVO",
             _ => day.IsAvailable ? "SOLUCIÓN DISPONIBLE" : "EN PREPARACIÓN"
         };
 }

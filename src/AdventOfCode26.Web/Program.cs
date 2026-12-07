@@ -2,6 +2,7 @@ using AdventOfCode26.Web.Components;
 using AdventOfCode26.Core;
 using AdventOfCode26.Core.Days.Day01;
 using AdventOfCode26.Core.Days.Day02;
+using AdventOfCode26.Core.Days.Day03;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +10,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSingleton<IAdventDayCatalog, AdventDayCatalog>();
 builder.Services.AddSingleton<Day01Solver>();
 builder.Services.AddSingleton<Day02Solver>();
+builder.Services.AddSingleton<Day03Solver>();
+builder.Services.AddSignalR(options =>
+{
+    options.MaximumReceiveMessageSize = 128 * 1024;
+});
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 

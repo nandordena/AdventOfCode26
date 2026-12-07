@@ -1,0 +1,128 @@
+@using System.Text
+@using AdventOfCode26.Core.Days.Day03
+@inject Day03Solver Solver
+
+<section class="day03-tree-analyzer">
+    <div class="tree-input-card">
+        <div class="tree-input-heading">
+            <div>
+                <span class="section-kicker">ENTRADA DEL DESAFÍO</span>
+                <h2>Analiza el mapa de árboles</h2>
+            </div>
+            <span class="input-language"># ÁRBOL · . SUELO</span>
+        </div>
+        <p class="tree-input-instructions">
+            Pega un mapa rectangular usando # para los árboles y . para el suelo.
+        </p>
+        <textarea class="tree-map-input"
+                  @bind="PuzzleInput"
+                  @bind:event="oninput"
+                  rows="8"
+                  spellcheck="false"
+                  placeholder="#..##"
+                  aria-label="Mapa de árboles"></textarea>
+        <div class="tree-input-footer">
+            <button class="organize-button"
+                    type="button"
+                    disabled="@string.IsNullOrWhiteSpace(puzzleInput)"
+                    @onclick="Analyze">
+                Analizar <span aria-hidden="true">→</span>
+            </button>
+        </div>
+        @if (validationMessage is not null)
+        {
+            <p class="organizer-error" role="alert">@validationMessage</p>
+        }
+    </div>
+
+    @if (analysisResult is { } result)
+    {
+        <div class="tree-analysis-results">
+            <section class="tree-map-card">
+                <header class="tree-map-heading">
+                    <div>
+                        <span class="section-kicker">MAPA ANALIZADO</span>
+                        <p>@result.Width × @result.Height · @result.TreeCount árboles</p>
+                    </div>
+                    <div class="tree-map-legend" aria-label="Leyenda">
+                        <span><span aria-hidden="true">🌳</span> Árbol</span>
+                        <span><span aria-hidden="true">🟫</span> Suelo</span>
+                    </div>
+                </header>
+                <pre class="tree-map-visual"
+                     style="@GetTreeMapStyle(result)"
+                     role="img"
+                     aria-label="Mapa con @result.Width columnas, @result.Height filas y @result.TreeCount árboles">@renderedMap</pre>
+            </section>
+
+            <aside class="tree-result-panel" aria-live="polite">
+                <span class="result-square-label">RESULTADO</span>
+                <strong>@result.SquareCount</strong>
+                <span class="tree-result-caption">@(result.SquareCount == 1 ? "cuadrado encontrado" : "cuadrados encontrados")</span>
+            </aside>
+        </div>
+    }
+</section>
+
+@code {
+    private string puzzleInput = string.Empty;
+    private string renderedMap = string.Empty;
+    private string? validationMessage;
+    private Day03AnalysisResult? analysisResult;
+
+    private string PuzzleInput
+    {
+        get => puzzleInput;
+        set
+        {
+            puzzleInput = value;
+            analysisResult = null;
+            renderedMap = string.Empty;
+            validationMessage = null;
+        }
+    }
+
+    private void Analyze()
+    {
+        try
+        {
+            analysisResult = Solver.Analyze(puzzleInput);
+            renderedMap = RenderMap(analysisResult.MapRows);
+            validationMessage = null;
+        }
+        catch (FormatException exception)
+        {
+            analysisResult = null;
+            renderedMap = string.Empty;
+            validationMessage = exception.Message;
+        }
+        catch (ArgumentException exception)
+        {
+            analysisResult = null;
+            renderedMap = string.Empty;
+            validationMessage = exception.Message;
+        }
+    }
+
+    private static string RenderMap(IReadOnlyList<string> mapRows)
+    {
+        var builder = new StringBuilder();
+        for (var y = 0; y < mapRows.Count; y++)
+        {
+            if (y > 0)
+            {
+                builder.AppendLine();
+            }
+
+            foreach (var cell in mapRows[y])
+            {
+                builder.Append(cell == '#' ? "🌳" : "🟫");
+            }
+        }
+
+        return builder.ToString();
+    }
+
+    private static string GetTreeMapStyle(Day03AnalysisResult result) =>
+        $"--map-width: {result.Width}; --map-height: {result.Height};";
+}
