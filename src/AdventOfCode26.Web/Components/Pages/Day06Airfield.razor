@@ -1,0 +1,210 @@
+@using System.Globalization
+@using AdventOfCode26.Core.Days.Day06
+@implements IAsyncDisposable
+@inject Day06Solver Solver
+@inject IJSRuntime JS
+
+<section class="day06-airfield">
+    <div class="airfield-input-card">
+        <div class="airfield-input-heading">
+            <div>
+                <span class="section-kicker">CONTROL DE AERÓDROMO · CIRCUITO 06</span>
+                <h2>Localiza la luz central</h2>
+            </div>
+            <span class="airfield-manual-tag">MANUAL DE CABLEADO</span>
+        </div>
+        <p class="airfield-input-instructions">
+            Introduce una conexión por línea. Cada línea indica una luz y sus vecinas, por ejemplo <code>7-8</code> o <code>6-9,8</code>.
+        </p>
+        <textarea class="airfield-manual-input"
+                  @bind="PuzzleInput"
+                  @bind:event="oninput"
+                  rows="8"
+                  spellcheck="false"
+                  placeholder="7-8&#10;6-9,8&#10;1-4,6&#10;5-7,6,2&#10;9-2,4&#10;3-1&#10;8-3"
+                  aria-label="Manual de conexiones de luces"></textarea>
+        <div class="airfield-input-footer">
+            <span class="airfield-status">
+                <span class="airfield-status-light" aria-hidden="true"></span>
+                RED DE LUCES · IDENTIFICACIÓN DE CENTRO
+            </span>
+            <button class="organize-button"
+                    type="button"
+                    disabled="@string.IsNullOrWhiteSpace(puzzleInput)"
+                    @onclick="Analyze">
+                Analizar <span aria-hidden="true">→</span>
+            </button>
+        </div>
+        @if (validationMessage is not null)
+        {
+            <p class="organizer-error" role="alert">@validationMessage</p>
+        }
+    </div>
+
+    @if (analysisResult is { } result)
+    {
+        <div class="airfield-results">
+            <aside class="airfield-center-panel" aria-live="polite">
+                <div class="airfield-panel-code">
+                    <span>ATC</span>
+                    <span>GRID / CENTER</span>
+                </div>
+                <span class="airfield-center-label">LUZ CENTRAL</span>
+                <div class="airfield-center-display">
+                    <span>LIGHT ID</span>
+                    <strong>@result.CenterLightId.ToString(CultureInfo.InvariantCulture)</strong>
+                </div>
+                <span class="airfield-center-caption">IDENTIFICADA Y CONECTADA</span>
+                <div class="airfield-stat-grid">
+                    <div>
+                        <strong>@result.GridSize × @result.GridSize</strong>
+                        <span>CUADRÍCULA</span>
+                    </div>
+                    <div>
+                        <strong>@result.ConnectionCount</strong>
+                        <span>CABLES</span>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="airfield-map-panel">
+                <header class="airfield-map-heading">
+                    <div>
+                        <span class="section-kicker">PANEL DE ILUMINACIÓN</span>
+                        <h3>PLANO DE PISTA</h3>
+                    </div>
+                    <span class="airfield-map-legend">
+                        <span class="airfield-status-light" aria-hidden="true"></span>
+                        CENTRO
+                    </span>
+                </header>
+
+                <div class="airfield-map-scroll"
+                     tabindex="0"
+                     aria-label="Plano de luces del aeródromo; desplázate para recorrer la cuadrícula"
+                     @ref="mapScrollElement">
+                    <div class="airfield-grid"
+                         style="@GetGridStyle(result.GridSize)"
+                         role="img"
+                         aria-label="@GetGridDescription(result)">
+                        @foreach (var light in result.Lights)
+                        {
+                            <span class="airfield-cell @(light.Id == result.CenterLightId ? "center-light" : "")"
+                                  style="grid-row: @(light.Row + 1); grid-column: @(light.Column + 1)">
+                                @if (light.Id == result.CenterLightId)
+                                {
+                                    <span class="airfield-node" @ref="centerLightElement">@light.Id</span>
+                                }
+                                else
+                                {
+                                    <span class="airfield-node">@light.Id</span>
+                                }
+                            </span>
+                        }
+                    </div>
+                </div>
+
+                <footer class="airfield-map-footer">
+                    <span>CONEXIONES ORTOGONALES</span>
+                    <span>@result.Lights.Count LUCES · @result.ConnectionCount CABLES</span>
+                </footer>
+            </section>
+        </div>
+    }
+</section>
+
+@code {
+    private string puzzleInput = string.Empty;
+    private Day06AnalysisResult? analysisResult;
+    private string? validationMessage;
+    private IJSObjectReference? scrollModule;
+    private ElementReference mapScrollElement;
+    private ElementReference centerLightElement;
+    private bool centerMapAfterRender;
+    private bool isDisposed;
+
+    private string PuzzleInput
+    {
+        get => puzzleInput;
+        set
+        {
+            puzzleInput = value;
+            analysisResult = null;
+            centerMapAfterRender = false;
+            validationMessage = null;
+        }
+    }
+
+    private void Analyze()
+    {
+        try
+        {
+            analysisResult = Solver.Analyze(puzzleInput);
+            centerMapAfterRender = true;
+            validationMessage = null;
+        }
+        catch (FormatException exception)
+        {
+            analysisResult = null;
+            centerMapAfterRender = false;
+            validationMessage = exception.Message;
+        }
+        catch (ArgumentException exception)
+        {
+            analysisResult = null;
+            centerMapAfterRender = false;
+            validationMessage = exception.Message;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!centerMapAfterRender || analysisResult is null)
+        {
+            return;
+        }
+
+        centerMapAfterRender = false;
+
+        try
+        {
+            scrollModule ??= await JS.InvokeAsync<IJSObjectReference>("import", "/js/day06-airfield.js");
+            if (isDisposed)
+            {
+                await scrollModule.DisposeAsync();
+                scrollModule = null;
+                return;
+            }
+
+            await scrollModule.InvokeVoidAsync("centerOnLight", mapScrollElement, centerLightElement);
+        }
+        catch (JSException exception)
+        {
+            validationMessage = $"No se pudo centrar la luz en el plano: {exception.Message}";
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private static string GetGridStyle(int gridSize) =>
+        $"--airfield-grid-size: {gridSize}";
+
+    private static string GetGridDescription(Day06AnalysisResult result) =>
+        $"{result.GridSize} por {result.GridSize} luces; la luz central tiene el identificador {result.CenterLightId}.";
+
+    public async ValueTask DisposeAsync()
+    {
+        isDisposed = true;
+        if (scrollModule is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await scrollModule.DisposeAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

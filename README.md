@@ -34,4 +34,4 @@ dotnet test AdventOfCode26.slnx
 
 El catálogo muestra los 25 días y marca como pendientes aquellos que todavía no tienen solución. Al añadir una, registra su descripción, resultados y código en `AdventOfCode26.Core`; la interfaz refleja automáticamente los días disponibles.
 
-Los días 1 a 5 cuentan con soluciones interactivas: organización de identificadores, simulación de un robot, análisis de mapas de árboles, reparación de códigos de barras y exploración del microondas.
+Los días 1 a 6 cuentan con soluciones interactivas: organización de identificadores, simulación de un robot, análisis de mapas de árboles, reparación de códigos de barras, exploración del microondas y localización de la luz central del aeródromo.

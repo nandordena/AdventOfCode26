@@ -55,6 +55,10 @@ else
         {
             <Day05Microwave />
         }
+        else if (SelectedDay.Number == 6)
+        {
+            <Day06Airfield />
+        }
         else if (!SelectedDay.IsAvailable)
         {
             <section class="empty-solution">
@@ -122,6 +126,7 @@ else
             3 => "ANALIZADOR INTERACTIVO",
             4 => "REPARADOR INTERACTIVO",
             5 => "SIMULADOR INTERACTIVO",
+            6 => "ANALIZADOR INTERACTIVO",
             _ => day.IsAvailable ? "SOLUCIÓN DISPONIBLE" : "EN PREPARACIÓN"
         };
 }
