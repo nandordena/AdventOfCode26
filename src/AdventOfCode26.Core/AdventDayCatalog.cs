@@ -4,7 +4,9 @@ public sealed class AdventDayCatalog : IAdventDayCatalog
 {
     private static readonly IReadOnlyList<AdventDay> Days = Array.AsReadOnly(
         Enumerable.Range(1, 25)
-            .Select(number => new AdventDay(number, $"Día {number:00}"))
+            .Select(number => number == 1
+                ? new AdventDay(number, $"Día {number:00}", "Organizador interactivo de identificadores.")
+                : new AdventDay(number, $"Día {number:00}"))
             .ToArray());
 
     public IReadOnlyList<AdventDay> GetAll() => Days;

@@ -1,0 +1,155 @@
+@using AdventOfCode26.Core.Days.Day01
+@inject Day01Solver Solver
+
+<section class="day01-organizer">
+    <div class="organizer-input-card">
+        <div class="organizer-input-heading">
+            <div>
+                <span class="section-kicker">ENTRADA DEL DESAFÍO</span>
+                <h2>Organiza los identificadores</h2>
+            </div>
+            <span class="input-language">NÚMEROS</span>
+        </div>
+        <p class="organizer-instructions">
+            Pega los identificadores separados por espacios o saltos de línea. Cada aparición se apilará como una caja.
+        </p>
+        <div class="organizer-input-grid">
+            <textarea @bind="PuzzleInput"
+                      @bind:event="oninput"
+                      rows="6"
+                      placeholder="Pega aquí la entrada del desafío..."
+                      aria-label="Entrada de identificadores"></textarea>
+            <button class="organize-button"
+                    type="button"
+                    disabled="@string.IsNullOrWhiteSpace(puzzleInput)"
+                    @onclick="Organize">
+                Organizar <span aria-hidden="true">→</span>
+            </button>
+        </div>
+        @if (validationMessage is not null)
+        {
+            <p class="organizer-error" role="alert">@validationMessage</p>
+        }
+    </div>
+
+    @if (organizedResult is { } result)
+    {
+        <div class="organizer-results" @key="result">
+            <section class="identifier-board">
+                <header class="identifier-board-heading">
+                    <div>
+                        <span class="section-kicker">PILAS DE IDENTIFICADORES</span>
+                        <p>Cada caja representa una aparición del identificador.</p>
+                    </div>
+                    @if (result.DistinctIdentifierCount > result.DisplayedIdentifiers.Count)
+                    {
+                        <span class="displayed-count">TOP 10 / @result.DistinctIdentifierCount</span>
+                    }
+                </header>
+
+                <div class="identifier-stacks-scroll">
+                    <div class="identifier-stacks">
+                        @for (var stackIndex = 0; stackIndex < result.DisplayedIdentifiers.Count; stackIndex++)
+                        {
+                            var identifier = result.DisplayedIdentifiers[stackIndex];
+                            var isTopThree = stackIndex < 3;
+                            <article class="identifier-pile @(isTopThree ? "top-three" : "")">
+                                @if (isTopThree)
+                                {
+                                    <span class="pile-rank">TOP @(stackIndex + 1)</span>
+                                }
+                                else
+                                {
+                                    <span class="pile-rank" aria-hidden="true"></span>
+                                }
+                                <div class="pile-boxes"
+                                     role="img"
+                                     aria-label="@GetStackLabel(identifier)">
+                                    @for (var boxIndex = 0; boxIndex < identifier.Count; boxIndex++)
+                                    {
+                                        <span class="identifier-box"
+                                              style="@GetBoxAnimationStyle(boxIndex)"
+                                              aria-hidden="true"></span>
+                                    }
+                                </div>
+                                <div class="identifier-label">
+                                    <strong>@identifier.Identifier</strong>
+                                    <span>(@identifier.Count)</span>
+                                </div>
+                            </article>
+                        }
+                    </div>
+                </div>
+                @if (result.DistinctIdentifierCount > 10)
+                {
+                    <p class="organizer-footnote">Se muestran los 10 identificadores con más repeticiones.</p>
+                }
+            </section>
+
+            <aside class="result-square" aria-live="polite">
+                <span class="result-square-label">RESULTADO</span>
+                @if (result.ProductOfTopThree is { } product)
+                {
+                    <div class="result-product">
+                        <span class="product-factors">@GetProductFactors(result)</span>
+                        <span class="product-equals">=</span>
+                        <strong class="product-value">@product</strong>
+                    </div>
+                    <span class="result-caption">Producto de los 3 IDs más repetidos</span>
+                }
+                else
+                {
+                    <div class="missing-result">
+                        <strong>Faltan @(3 - result.DistinctIdentifierCount) IDs</strong>
+                        <span>Se necesitan 3 identificadores distintos para calcular el producto.</span>
+                    </div>
+                }
+            </aside>
+        </div>
+    }
+</section>
+
+@code {
+    private string puzzleInput = string.Empty;
+    private Day01OrganizationResult? organizedResult;
+    private string? validationMessage;
+
+    private string PuzzleInput
+    {
+        get => puzzleInput;
+        set
+        {
+            puzzleInput = value;
+            organizedResult = null;
+            validationMessage = null;
+        }
+    }
+
+    private void Organize()
+    {
+        try
+        {
+            organizedResult = Solver.Organize(puzzleInput);
+            validationMessage = null;
+        }
+        catch (FormatException exception)
+        {
+            organizedResult = null;
+            validationMessage = exception.Message;
+        }
+        catch (ArgumentException exception)
+        {
+            organizedResult = null;
+            validationMessage = exception.Message;
+        }
+    }
+
+    private static string GetStackLabel(IdentifierFrequency identifier) =>
+        $"{identifier.Count} cajas del identificador {identifier.Identifier}";
+
+    private static string GetBoxAnimationStyle(int boxIndex) =>
+        $"animation-delay: {Math.Min(boxIndex, 80) * 8}ms";
+
+    private static string GetProductFactors(Day01OrganizationResult result) =>
+        string.Join(" × ", result.DisplayedIdentifiers.Take(3).Select(identifier => identifier.Identifier));
+}

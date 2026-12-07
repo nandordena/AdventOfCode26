@@ -1,10 +1,12 @@
 using AdventOfCode26.Web.Components;
 using AdventOfCode26.Core;
+using AdventOfCode26.Core.Days.Day01;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddSingleton<IAdventDayCatalog, AdventDayCatalog>();
+builder.Services.AddSingleton<Day01Solver>();
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
