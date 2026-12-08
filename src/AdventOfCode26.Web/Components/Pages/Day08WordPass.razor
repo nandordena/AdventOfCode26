@@ -1,0 +1,242 @@
+@using System.Globalization
+@using System.Numerics
+@using AdventOfCode26.Core.Days.Day08
+@inject Day08Solver Solver
+
+<section class="day08-word-pass">
+    <div class="word-pass-input-card">
+        <div class="word-pass-input-heading">
+            <div>
+                <span class="section-kicker">ACCESO AL COLECTOR · CONTROL DE PASO</span>
+                <h2>Genera la contraseña del paso</h2>
+            </div>
+            <span class="word-pass-manual-tag">EXTENSIÓN ANTICRIPTOGRÁFICA</span>
+        </div>
+        <p class="word-pass-input-instructions">
+            Introduce la semilla y los parámetros de lectura. El inicio de la contraseña se cuenta desde 1.
+            Los valores iniciales reproducen el ejemplo del enunciado.
+        </p>
+        <div class="word-pass-fields">
+            <label>
+                <span>SEMILLA</span>
+                <input @bind="Seed"
+                       @bind:event="oninput"
+                       autocomplete="off"
+                       spellcheck="false"
+                       aria-label="Semilla de letras" />
+            </label>
+            <label>
+                <span>INICIO · 1-BASED</span>
+                <input @bind="PasswordStart"
+                       @bind:event="oninput"
+                       inputmode="numeric"
+                       aria-label="Posición inicial de la contraseña" />
+            </label>
+            <label>
+                <span>LONGITUD</span>
+                <input @bind="PasswordLength"
+                       @bind:event="oninput"
+                       inputmode="numeric"
+                       aria-label="Longitud de la contraseña" />
+            </label>
+        </div>
+        <div class="word-pass-input-footer">
+            <span class="word-pass-status">
+                <span class="word-pass-status-light" aria-hidden="true"></span>
+                SECUENCIA INVERSA · ACCESO AL PASO
+            </span>
+            <button class="organize-button"
+                    type="button"
+                    @onclick="Generate">
+                Generar contraseña <span aria-hidden="true">→</span>
+            </button>
+        </div>
+        @if (validationMessage is not null)
+        {
+            <p class="organizer-error" role="alert">@validationMessage</p>
+        }
+    </div>
+
+    @if (passwordResult is { } result)
+    {
+        <section class="word-pass-result" aria-live="polite">
+            <div class="word-pass-result-heading">
+                <div>
+                    <span class="section-kicker">CONTRASEÑA GENERADA</span>
+                    <h3>Acceso autorizado</h3>
+                </div>
+                <span class="word-pass-result-status">
+                    <span class="word-pass-status-light" aria-hidden="true"></span>
+                    LISTA PARA ENTREGAR
+                </span>
+            </div>
+            <strong class="word-pass-password">@result.Password</strong>
+            <div class="word-pass-result-details">
+                <span>SEMILLA <strong>@result.Seed</strong></span>
+                <span>RANGO <strong>@result.PasswordStart–@(result.PasswordStart + result.PasswordLength - 1)</strong></span>
+                <span>LONGITUD EXTENDIDA <strong>@result.ExtendedLength</strong></span>
+                <span>PASOS <strong>@result.Steps</strong></span>
+            </div>
+        </section>
+
+        <section class="word-pass-part-two" aria-labelledby="word-pass-part-two-title">
+            <header class="word-pass-part-two-heading">
+                <div>
+                    <span class="section-kicker">PARTE 2 · PROTOCOLO ACTUALIZADO</span>
+                    <h2 id="word-pass-part-two-title">Aplica el desplazamiento de seguridad</h2>
+                    <p>El inicio de la contraseña aumenta en 100 000 000 000 000 posiciones.</p>
+                </div>
+                <button class="word-pass-part-two-button"
+                        type="button"
+                        disabled="@(partTwoResult is not null)"
+                        @onclick="GeneratePartTwo">
+                    @(partTwoResult is null ? "Generar Parte 2 →" : "Parte 2 calculada ✓")
+                </button>
+            </header>
+
+            @if (partTwoValidationMessage is not null)
+            {
+                <p class="organizer-error" role="alert">@partTwoValidationMessage</p>
+            }
+
+            @if (partTwoResult is { } partTwo)
+            {
+                <div class="word-pass-part-two-result" aria-live="polite">
+                    <span class="section-kicker">NUEVA CONTRASEÑA</span>
+                    <strong class="word-pass-password">@partTwo.Password</strong>
+                    <span class="word-pass-part-two-range">
+                        POSICIONES @partTwo.PasswordStart–@(partTwo.PasswordStart + partTwo.PasswordLength - 1)
+                        · @partTwo.Steps PASOS · @partTwo.ExtendedLength LETRAS
+                    </span>
+                </div>
+            }
+        </section>
+    }
+</section>
+
+@code {
+    private static readonly BigInteger PartTwoOffset = new(100_000_000_000_000L);
+    private string seed = "abcde";
+    private string passwordStart = "60";
+    private string passwordLength = "8";
+    private Day08PasswordResult? passwordResult;
+    private Day08PasswordResult? partTwoResult;
+    private string? validationMessage;
+    private string? partTwoValidationMessage;
+
+    private string Seed
+    {
+        get => seed;
+        set
+        {
+            seed = value;
+            ResetResult();
+        }
+    }
+
+    private string PasswordStart
+    {
+        get => passwordStart;
+        set
+        {
+            passwordStart = value;
+            ResetResult();
+        }
+    }
+
+    private string PasswordLength
+    {
+        get => passwordLength;
+        set
+        {
+            passwordLength = value;
+            ResetResult();
+        }
+    }
+
+    private void Generate()
+    {
+        if (!TryGetParameters(out var start, out var length))
+        {
+            return;
+        }
+
+        try
+        {
+            passwordResult = Solver.GeneratePassword(seed, start, length);
+            partTwoResult = null;
+            validationMessage = null;
+            partTwoValidationMessage = null;
+        }
+        catch (FormatException exception)
+        {
+            passwordResult = null;
+            partTwoResult = null;
+            validationMessage = exception.Message;
+            partTwoValidationMessage = null;
+        }
+        catch (ArgumentException exception)
+        {
+            passwordResult = null;
+            partTwoResult = null;
+            validationMessage = exception.Message;
+            partTwoValidationMessage = null;
+        }
+    }
+
+    private void GeneratePartTwo()
+    {
+        if (!TryGetParameters(out var start, out var length))
+        {
+            return;
+        }
+
+        try
+        {
+            partTwoResult = Solver.GeneratePassword(seed, start + PartTwoOffset, length);
+            partTwoValidationMessage = null;
+        }
+        catch (FormatException exception)
+        {
+            partTwoResult = null;
+            partTwoValidationMessage = exception.Message;
+        }
+        catch (ArgumentException exception)
+        {
+            partTwoResult = null;
+            partTwoValidationMessage = exception.Message;
+        }
+    }
+
+    private bool TryGetParameters(out BigInteger start, out int length)
+    {
+        if (!BigInteger.TryParse(passwordStart, NumberStyles.None, CultureInfo.InvariantCulture, out start))
+        {
+            validationMessage = "El inicio debe ser un número entero positivo.";
+            partTwoValidationMessage = validationMessage;
+            passwordResult = null;
+            partTwoResult = null;
+            length = 0;
+            return false;
+        }
+
+        if (!int.TryParse(passwordLength, NumberStyles.None, CultureInfo.InvariantCulture, out length))
+        {
+            validationMessage = "La longitud debe ser un número entero positivo.";
+            partTwoValidationMessage = validationMessage;
+            passwordResult = null;
+            partTwoResult = null;
+            return false;
+        }
+
+        return true;
+    }
+
+    private void ResetResult()
+    {
+        passwordResult = null;
+        partTwoResult = null;
+        validationMessage = null;
+        partTwoValidationMessage = null;
+    }
+}

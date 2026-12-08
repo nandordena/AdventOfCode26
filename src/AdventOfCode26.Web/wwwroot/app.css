@@ -3636,3 +3636,272 @@ input:focus-visible {
         font-size: 8px;
     }
 }
+
+.day08-word-pass {
+    display: grid;
+    gap: 16px;
+}
+
+.word-pass-input-card,
+.word-pass-result {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid rgba(98, 190, 207, 0.24);
+    border-radius: 10px;
+    background: linear-gradient(145deg, rgba(20, 32, 39, 0.96), rgba(17, 18, 24, 0.96));
+}
+
+.word-pass-input-heading,
+.word-pass-result-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.word-pass-input-heading h2,
+.word-pass-result-heading h3 {
+    margin: 8px 0 0;
+    color: #e3f0ef;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.4px;
+}
+
+.word-pass-manual-tag,
+.word-pass-result-status {
+    flex: 0 0 auto;
+    padding: 6px 9px;
+    border: 1px solid rgba(98, 190, 207, 0.28);
+    border-radius: 4px;
+    background: rgba(98, 190, 207, 0.06);
+    color: #83cbd2;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 0.7px;
+}
+
+.word-pass-input-instructions {
+    margin: 13px 0 17px;
+    color: #a0afb0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.word-pass-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.word-pass-fields label {
+    display: grid;
+    gap: 7px;
+    color: #83a6a8;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 0.6px;
+}
+
+.word-pass-fields input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid rgba(98, 190, 207, 0.22);
+    border-radius: 6px;
+    outline: none;
+    background: rgba(9, 17, 21, 0.72);
+    color: #d7edeb;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 13px;
+}
+
+.word-pass-fields input:focus {
+    border-color: rgba(98, 210, 221, 0.65);
+    box-shadow: 0 0 0 3px rgba(98, 190, 207, 0.08);
+}
+
+.word-pass-input-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 15px;
+}
+
+.word-pass-status,
+.word-pass-result-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.word-pass-status {
+    color: #7caeb2;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 0.45px;
+}
+
+.word-pass-status-light {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: #64d5d9;
+    box-shadow: 0 0 10px rgba(100, 213, 217, 0.75);
+}
+
+.word-pass-input-footer .organize-button {
+    border-color: rgba(100, 213, 217, 0.56);
+    background: linear-gradient(110deg, #72d3d4, #438f9f);
+    box-shadow: 0 7px 22px rgba(54, 150, 164, 0.18);
+    color: #102125;
+}
+
+.word-pass-result {
+    display: grid;
+    gap: 20px;
+    background:
+        radial-gradient(ellipse at 50% 20%, rgba(52, 126, 145, 0.17), transparent 58%),
+        linear-gradient(145deg, rgba(20, 32, 39, 0.96), rgba(17, 18, 24, 0.96));
+}
+
+.word-pass-result-status {
+    color: #8dd8d8;
+}
+
+.word-pass-password {
+    overflow-wrap: anywhere;
+    color: #c2f4e9;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: clamp(32px, 7vw, 58px);
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    line-height: 1.2;
+    text-align: center;
+    text-shadow: 0 0 24px rgba(100, 213, 217, 0.24);
+}
+
+.word-pass-result-details {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(98, 190, 207, 0.15);
+}
+
+.word-pass-result-details span {
+    display: grid;
+    gap: 6px;
+    color: #789194;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 8px;
+    letter-spacing: 0.45px;
+}
+
+.word-pass-result-details strong {
+    overflow-wrap: anywhere;
+    color: #d1e6e3;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.word-pass-part-two {
+    display: grid;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid rgba(98, 190, 207, 0.2);
+    border-radius: 10px;
+    background: rgba(15, 23, 29, 0.86);
+}
+
+.word-pass-part-two-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.word-pass-part-two-heading h2 {
+    margin: 8px 0 0;
+    color: #dcebea;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.word-pass-part-two-heading p {
+    margin: 7px 0 0;
+    color: #92a4a5;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.word-pass-part-two-button {
+    flex: 0 0 auto;
+    padding: 10px 14px;
+    border: 1px solid rgba(100, 213, 217, 0.48);
+    border-radius: 6px;
+    background: rgba(69, 150, 161, 0.14);
+    color: #a7e5df;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 10px;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease;
+}
+
+.word-pass-part-two-button:hover:not(:disabled) {
+    border-color: rgba(100, 213, 217, 0.78);
+    background: rgba(69, 150, 161, 0.24);
+}
+
+.word-pass-part-two-button:disabled {
+    color: #7eaaa7;
+    cursor: default;
+}
+
+.word-pass-part-two-result {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    padding: 18px 12px;
+    border-top: 1px solid rgba(98, 190, 207, 0.14);
+}
+
+.word-pass-part-two-range {
+    overflow-wrap: anywhere;
+    color: #82a6a8;
+    font-family: 'DM Mono', Consolas, monospace;
+    font-size: 9px;
+    letter-spacing: 0.45px;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .word-pass-input-heading,
+    .word-pass-input-footer,
+    .word-pass-result-heading,
+    .word-pass-part-two-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .word-pass-input-footer .organize-button {
+        width: 100%;
+    }
+
+    .word-pass-part-two-button {
+        width: 100%;
+    }
+
+    .word-pass-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .word-pass-result-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

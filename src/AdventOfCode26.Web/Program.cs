@@ -7,6 +7,7 @@ using AdventOfCode26.Core.Days.Day04;
 using AdventOfCode26.Core.Days.Day05;
 using AdventOfCode26.Core.Days.Day06;
 using AdventOfCode26.Core.Days.Day07;
+using AdventOfCode26.Core.Days.Day08;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +20,7 @@ builder.Services.AddSingleton<Day04Solver>();
 builder.Services.AddSingleton<Day05Solver>();
 builder.Services.AddSingleton<Day06Solver>();
 builder.Services.AddSingleton<Day07Solver>();
+builder.Services.AddSingleton<Day08Solver>();
 builder.Services.AddSignalR(options =>
 {
     options.MaximumReceiveMessageSize = 128 * 1024;

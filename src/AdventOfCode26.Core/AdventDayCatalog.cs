@@ -13,6 +13,7 @@ public sealed class AdventDayCatalog : IAdventDayCatalog
                 5 => new AdventDay(number, $"Día {number:00}", "Explorador de tiempos alcanzables en un microondas."),
                 6 => new AdventDay(number, $"Día {number:00}", "Analizador de conexiones para localizar la luz central del aeródromo."),
                 7 => new AdventDay(number, $"Día {number:00}", "Localizador de la pala entre instrucciones de coordenadas del volcán."),
+                8 => new AdventDay(number, $"Día {number:00}", "Generador de contraseñas a partir de una semilla y los parámetros del paso."),
                 _ => new AdventDay(number, $"Día {number:00}")
             })
             .ToArray());
