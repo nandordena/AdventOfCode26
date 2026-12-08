@@ -4,6 +4,8 @@ Cada año me propongo regalarme un nuevo lenguaje de programación aceptando el 
 
 Este año, los experimentos y soluciones están hechos en .NET. El sitio Blazor permite recorrer los 25 días, consultar sus resultados y ver el código de cada solución. 
 
+![Vista del programa](https://i.ibb.co/yBF9JpZK/image.png)
+
 ## Requisitos
 
 - .NET 10 SDK
