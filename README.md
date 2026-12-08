@@ -28,6 +28,10 @@ Abre la URL local que muestra la consola. Para ejecutar las pruebas:
 dotnet test AdventOfCode26.slnx
 ```
 
+## Publicar con Docker
+
+El `Dockerfile` de la raíz compila y ejecuta la aplicación con .NET 10. Para desplegarla en Render, crea un **Web Service** conectado a este repositorio, selecciona **Docker** y el plan **Free**. El contenedor escucha en el puerto `10000`.
+
 ## Estructura
 
 - `src\AdventOfCode26.Web`: interfaz Blazor Server, calendario y páginas de cada día.
