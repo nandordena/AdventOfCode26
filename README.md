@@ -6,6 +6,12 @@ Este año, los experimentos y soluciones están hechos en .NET. El sitio Blazor 
 
 ![Vista del programa](https://i.ibb.co/yBF9JpZK/image.png)
 
+## Ver el proyecto online
+
+Abre [adventofcode26.onrender.com](https://adventofcode26.onrender.com/) para explorar el calendario, consultar los desafíos y ver las soluciones disponibles. Puedes compartir ese mismo enlace con otras personas; no necesitan instalar nada.
+
+La aplicación está alojada en el plan gratuito de Render. Si nadie la visita durante un tiempo, Render la suspende temporalmente y la reactiva cuando llega una nueva visita. Por eso, la primera carga después de un periodo sin actividad puede tardar alrededor de un minuto. El enlace público sigue siendo el mismo.
+
 ## Requisitos
 
 - .NET 10 SDK
