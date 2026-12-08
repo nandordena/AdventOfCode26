@@ -438,6 +438,19 @@ input:focus-visible {
     font-size: 10px;
 }
 
+.cv-link {
+    color: #b7aaff;
+    font-size: 12px;
+    font-weight: 600;
+    transition: color 140ms ease;
+}
+
+.cv-link:hover {
+    color: #ded8ff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .hero-decoration {
     position: absolute;
     top: -30px;
